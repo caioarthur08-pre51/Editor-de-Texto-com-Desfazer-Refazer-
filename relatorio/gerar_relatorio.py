@@ -4,6 +4,8 @@ import csv
 from datetime import datetime
 from html import escape
 from pathlib import Path
+import platform
+import re
 from zoneinfo import ZoneInfo
 
 from reportlab.lib import colors
@@ -47,21 +49,22 @@ def estilos():
                             textColor=colors.HexColor("#123d53"), spaceAfter=14, alignment=TA_CENTER))
     base.add(ParagraphStyle(name="SubtituloX", fontName="Texto", fontSize=11, leading=16,
                             textColor=colors.HexColor("#345d6a"), alignment=TA_CENTER, spaceAfter=12))
-    base.add(ParagraphStyle(name="SecaoX", fontName="TextoNegrito", fontSize=13, leading=17,
+    base.add(ParagraphStyle(name="SecaoX", fontName="TextoNegrito", fontSize=14.2, leading=19,
                             textColor=colors.HexColor("#123d53"), spaceBefore=5, spaceAfter=8))
-    base.add(ParagraphStyle(name="SubsecaoX", fontName="TextoNegrito", fontSize=10.5, leading=14,
+    base.add(ParagraphStyle(name="SubsecaoX", fontName="TextoNegrito", fontSize=11.3, leading=15.5,
                             textColor=colors.HexColor("#1d5264"), spaceBefore=5, spaceAfter=5))
-    base.add(ParagraphStyle(name="CorpoX", fontName="Texto", fontSize=8.8, leading=12.6,
-                            spaceAfter=6))
-    base.add(ParagraphStyle(name="PequenoX", fontName="Texto", fontSize=7.4, leading=10.2,
-                            spaceAfter=4))
-    base.add(ParagraphStyle(name="CabecalhoX", fontName="TextoNegrito", fontSize=7.5, leading=10,
+    base.add(ParagraphStyle(name="CorpoX", fontName="Texto", fontSize=10.1, leading=14.4,
+                            spaceAfter=8))
+    base.add(ParagraphStyle(name="PequenoX", fontName="Texto", fontSize=8.7, leading=12.2,
+                            spaceAfter=5))
+    base.add(ParagraphStyle(name="CabecalhoX", fontName="TextoNegrito", fontSize=8.1, leading=11,
                             textColor=colors.white))
-    base.add(ParagraphStyle(name="CelulaX", fontName="Texto", fontSize=7.2, leading=9.8))
+    base.add(ParagraphStyle(name="CelulaX", fontName="Texto", fontSize=8.0, leading=11.2))
     return base
 
 
 def p(texto, estilo="CorpoX"):
+    texto = re.sub(r"`([^`]+)`", r'<font name="TextoNegrito">\1</font>', texto)
     return Paragraph(texto, ESTILOS[estilo])
 
 
@@ -75,8 +78,8 @@ def tabela(cabecalho, linhas, larguras=None):
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("LEFTPADDING", (0, 0), (-1, -1), 5),
         ("RIGHTPADDING", (0, 0), (-1, -1), 5),
-        ("TOPPADDING", (0, 0), (-1, -1), 4),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+        ("TOPPADDING", (0, 0), (-1, -1), 5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
         ("LINEBELOW", (0, 0), (-1, 0), 0.5, colors.HexColor("#123d53")),
     ]))
     return objeto
@@ -203,7 +206,7 @@ def gerar():
                  ), (5.1 * cm, 8 * cm, 3.8 * cm)),
                  Spacer(1, 0.25 * cm),
                  p("No aplicativo, o menu 24 aplica os cinco algoritmos ao vetor de registros `Documento` por título ou número de palavras. O benchmark usa `perf_counter_ns`, semente 2026 e registros sintéticos com chave única. Cada ordenação recebe uma cópia do mesmo vetor de seu tamanho/cenário; a validação da ordem ocorre fora do tempo medido. São 45 medições: 5 algoritmos × 3 tamanhos × 3 cenários. Cada busca usa 100 chaves presentes e 100 ausentes; a construção dos índices não entra no tempo da consulta."),
-                 p("As medições são de uma execução nesta máquina, sem intervalos de confiança. Devem ser interpretadas junto às classes assintóticas, não como constantes universais. Para autocompletar, a BST produz intervalo por prefixo em ordem; a hash percorre todas as chaves. O benchmark de prefixo conta todas as correspondências para tornar a comparação funcionalmente equivalente."),
+                 p(f"Ambiente de geração deste relatório: {escape(platform.system())} {escape(platform.release())}, Python {platform.python_version()}. As medições são de uma execução nesta máquina, sem intervalos de confiança. Devem ser interpretadas junto às classes assintóticas, não como constantes universais. Para autocompletar, a BST produz intervalo por prefixo em ordem; a hash percorre todas as chaves. O benchmark de prefixo conta todas as correspondências para tornar a comparação funcionalmente equivalente."),
                  PageBreak()]
 
     nomes = (("bubblesort", "Bubble"), ("selectionsort", "Selection"), ("insertionsort", "Insertion"),
@@ -257,7 +260,7 @@ def gerar():
                  p("Para repetir os números: instalar `requirements-benchmark.txt`, executar `python -m benchmark.benchmark` e consultar os CSVs/PNGs em `benchmark/resultados/`. O README descreve a execução do console e o exemplo fictício (`python -m exemplos.preparar`). A execução completa pode ser longa por causa dos algoritmos O(n²) em 50 mil registros."),
                  p("Limites conhecidos: o cadastro de documentos tem capacidade 100, o clipboard 5; o léxico inicial do corretor é pequeno e fictício; a coocorrência de todas as palavras numa linha longa pode gerar muitas arestas. O editor é por linha e não oferece colaboração simultânea. Dados dos exemplos são fictícios. Para os dois documentos vazios, Jaccard foi definido como 1."),
                  p("<b>Uso de IA:</b> Codex foi usado como apoio para planejar a arquitetura, produzir uma implementação inicial dos módulos `tads/`, `algoritmos/`, `dominio/`, `benchmark/`, testes, README e este gerador de relatório. Os integrantes devem revisar, modificar, testar e explicar todo o código antes da entrega. A autoria individual deve corresponder aos commits reais, sem atribuição fictícia."),
-                 PageBreak()]
+                 Spacer(1, 0.35 * cm)]
 
     historia += [p("9. Divisão planejada, conclusão e referências", "SecaoX"),
                  p("A distribuição abaixo registra responsabilidade de revisão e evolução, não comprovação de trabalho já realizado. O histórico Git e a defesa devem confirmar a contribuição efetiva de cada integrante."),

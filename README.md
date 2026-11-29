@@ -74,6 +74,7 @@ O gerador exige as 45 medições de ordenação, as comparações de busca/prefi
 - `testes/`: testes automatizados.
 - `PLANO_ETAPAS.md`: divisão **planejada** do trabalho e critérios de conclusão.
 - `CONTRIBUICOES.md`: registro a preencher com mudanças e commits reais antes da entrega.
+- `GUIA_REPERTORIO.md`: tópicos e perguntas para cada integrante estudar o código real; não é o roteiro da defesa.
 - `relatorio/`: relatório técnico baseado nas medições efetivas.
 
 As estruturas centrais não usam `list.append/pop/insert`, `collections.deque`, `queue`, `heapq`, `set`, `dict` como estrutura, `sorted` ou `list.sort`. A lista Python aparece somente como vetor de capacidade fixa, matriz ou vetor de baldes da hash. `dict` representa apenas registros persistidos em JSON.
