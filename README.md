@@ -73,6 +73,7 @@ O gerador exige as 45 medições de ordenação, as comparações de busca/prefi
 - `benchmark/`: experimentos e gráficos.
 - `testes/`: testes automatizados.
 - `PLANO_ETAPAS.md`: divisão **planejada** do trabalho e critérios de conclusão.
+- `MATRIZ_REQUISITOS.md`: correspondência dos 15 itens do PDF com funções, provas e decisões auditadas na Etapa 1.
 - `CONTRIBUICOES.md`: registro a preencher com mudanças e commits reais antes da entrega.
 - `GUIA_REPERTORIO.md`: tópicos e perguntas para cada integrante estudar o código real; não é o roteiro da defesa.
 - `relatorio/`: relatório técnico baseado nas medições efetivas.

@@ -42,4 +42,4 @@ Cada pessoa deve conseguir criar dois documentos fictícios, inserir/alterar/apa
 
 ## Preparação final, sem criar a defesa ainda
 
-Após a revisão efetiva de todos, conferir `CONTRIBUICOES.md`, `PLANO_ETAPAS.md`, os 21 testes atuais, os CSVs completos e o PDF. Cada integrante deve dominar **todo o código**, ainda que haja responsabilidades por etapa. O roteiro e o prompt da defesa serão escritos apenas com a revisão final e as medições observadas.
+Após a revisão efetiva de todos, conferir `CONTRIBUICOES.md`, `PLANO_ETAPAS.md`, a suíte de testes, os CSVs completos e o PDF. Cada integrante deve dominar **todo o código**, ainda que haja responsabilidades por etapa. O roteiro e o prompt da defesa serão escritos apenas com a revisão final e as medições observadas.
