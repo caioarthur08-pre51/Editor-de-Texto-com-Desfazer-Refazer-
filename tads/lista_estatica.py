@@ -4,11 +4,32 @@ from tads.erros import PrecondicaoErro
 
 
 class ListaEstatica:
+    """Lista sequencial estática (item 1.5).
+
+    Invariantes:
+    - ``_dados`` tem sempre ``capacidade`` posições; o vetor nunca cresce.
+    - 0 <= ``_tamanho`` <= ``capacidade``.
+    - As posições 0..tamanho-1 estão ocupadas e contíguas (sem buracos);
+      as posições tamanho..capacidade-1 guardam ``None``.
+
+    Custos: consultar/atualizar O(1); inserir/remover O(n) porque deslocam
+    os elementos à direita do índice; adicionar no fim O(1).
+    """
+
     def __init__(self, capacidade):
-        if capacidade < 1:
-            raise PrecondicaoErro("A capacidade deve ser positiva")
+        """Pré: capacidade inteira >= 1. Pós: vetor vazio com a capacidade dada."""
+        if not isinstance(capacidade, int) or capacidade < 1:
+            raise PrecondicaoErro("A capacidade deve ser um inteiro positivo")
         self._dados = [None] * capacidade
         self._tamanho = 0
+
+    def esta_vazia(self):
+        """Pós: True quando não há elementos."""
+        return self._tamanho == 0
+
+    def esta_cheia(self):
+        """Pós: True quando tamanho == capacidade."""
+        return self._tamanho == len(self._dados)
 
     @property
     def capacidade(self):
@@ -28,7 +49,7 @@ class ListaEstatica:
 
     def inserir(self, indice, valor):
         """Pré: há espaço e 0 <= índice <= tamanho. Pós: desloca e insere o valor."""
-        if self._tamanho == self.capacidade:
+        if self.esta_cheia():
             raise PrecondicaoErro("Lista estática cheia")
         if not 0 <= indice <= self._tamanho:
             raise PrecondicaoErro("Índice de inserção inválido")

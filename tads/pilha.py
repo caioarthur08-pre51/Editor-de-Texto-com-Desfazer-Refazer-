@@ -11,12 +11,26 @@ class NoPilha:
 
 
 class Pilha:
+    """Pilha LIFO encadeada (item 2.4): pilhas de desfazer e refazer.
+
+    Invariantes:
+    - ``topo is None`` se e somente se tamanho == 0.
+    - Seguindo ``anterior`` a partir do topo há exatamente ``tamanho`` nós;
+      o último empilhado é sempre o primeiro a sair.
+
+    Custos: empilhar, desempilhar e espiar O(1).
+    """
+
     def __init__(self):
         self.topo = None
         self.tamanho = 0
 
     def __len__(self):
         return self.tamanho
+
+    def esta_vazia(self):
+        """Pós: True quando não há elementos."""
+        return self.topo is None
 
     def empilhar(self, valor):
         """Pré: nenhuma. Pós: valor passa a ser o topo."""
