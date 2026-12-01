@@ -5,6 +5,16 @@ from tads.erros import PrecondicaoErro
 
 
 class Conjunto:
+    """TAD Conjunto (item 3.4) sobre a TabelaHash própria.
+
+    Invariantes:
+    - Cada elemento aparece uma única vez (chave da tabela; valor ignorado).
+    - Operações binárias não alteram os operandos: devolvem um Conjunto novo.
+
+    Custos (n = len(self), m = len(outro)): inserir, remover e pertence O(1)
+    esperado; união O(n + m); interseção O(min(n, m)); diferença O(n).
+    """
+
     def __init__(self):
         self._indice = TabelaHash()
 
@@ -13,6 +23,10 @@ class Conjunto:
 
     def __iter__(self):
         yield from self._indice.chaves()
+
+    def esta_vazio(self):
+        """Pós: True quando o conjunto não tem elementos."""
+        return len(self._indice) == 0
 
     def inserir(self, elemento):
         """Pré: texto. Pós: elemento pertence ao conjunto; não duplica."""
@@ -44,9 +58,11 @@ class Conjunto:
     def intersecao(self, outro):
         """Pré: outro Conjunto. Pós: novo conjunto com elementos comuns."""
         self._validar_outro(outro)
+        # Percorre o menor e consulta o maior: O(min(n, m)) consultas.
+        menor, maior = (self, outro) if len(self) <= len(outro) else (outro, self)
         resultado = Conjunto()
-        for elemento in self:
-            if outro.pertence(elemento):
+        for elemento in menor:
+            if maior.pertence(elemento):
                 resultado.inserir(elemento)
         return resultado
 

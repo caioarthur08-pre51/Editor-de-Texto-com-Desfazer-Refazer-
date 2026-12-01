@@ -12,8 +12,23 @@ class Entrada:
 
 
 class TabelaHash:
+    """Tabela hash com encadeamento separado (item 3.3).
+
+    Invariantes:
+    - ``_baldes`` é um vetor de capacidade fixa (a única list usada);
+      cada posição é ``None`` ou o início de uma cadeia de ``Entrada``.
+    - Toda chave c está na cadeia do balde ``dispersao(c)``, e só nele.
+    - Não há chaves repetidas; ``tamanho`` conta as entradas de todas as cadeias.
+    - Fator de carga (tamanho / capacidade) <= 0,75 após cada ``definir``.
+
+    Custos: definir, obter, contem e remover O(1) esperado (cadeias curtas);
+    O(n) no pior caso, se todas as chaves caírem no mesmo balde.
+    Redimensionar custa O(n), mas acontece raramente (custo amortizado O(1)).
+    """
+
     def __init__(self, capacidade=17):
-        if capacidade < 3:
+        """Pré: capacidade inteira >= 3. Pós: tabela vazia, sem colisões."""
+        if not isinstance(capacidade, int) or capacidade < 3:
             raise PrecondicaoErro("Capacidade insuficiente")
         self._baldes = [None] * capacidade
         self.tamanho = 0
@@ -26,8 +41,19 @@ class TabelaHash:
     def capacidade(self):
         return len(self._baldes)
 
+    @property
+    def fator_carga(self):
+        """Pós: razão entre entradas e baldes."""
+        return self.tamanho / self.capacidade
+
     def dispersao(self, chave):
-        """Pré: chave é str. Pós: devolve índice válido pelo polinômio 31."""
+        """Pré: chave é str. Pós: devolve índice em [0, capacidade).
+
+        Polinômio 31 (regra de Horner): h = (h * 31 + código do caractere).
+        Aplicar ``% capacidade`` a cada passo dá o mesmo resultado que no
+        fim e mantém o número pequeno. Anagramas como "amor" e "roma"
+        recebem índices diferentes porque a posição do caractere pesa.
+        """
         if not isinstance(chave, str):
             raise PrecondicaoErro("Chave deve ser texto")
         valor = 0
@@ -110,6 +136,11 @@ class TabelaHash:
         return None
 
     def _redimensionar(self):
+        """Pós: capacidade passa a 2*c+1 e toda entrada é reespalhada.
+
+        Recalcular o índice é obrigatório: ele depende da capacidade.
+        As entradas são religadas (não copiadas), então nenhuma chave se perde.
+        """
         antigos = self._baldes
         self._baldes = [None] * (len(antigos) * 2 + 1)
         for balde in antigos:
