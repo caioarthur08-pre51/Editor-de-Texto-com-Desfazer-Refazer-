@@ -6,6 +6,7 @@ from tads.conjunto import Conjunto
 from tads.arvore_bst import ArvoreBST
 from tads.grafo import Grafo
 from tads.lista_estatica import ListaEstatica
+from tads.erros import PrecondicaoErro
 from algoritmos.ordenacao import mergesort
 from dominio.texto import palavras, chave_alfabetica
 
@@ -82,6 +83,12 @@ def grafo_coocorrencia(documento):
 
 
 def construir_dicionario(documento):
+    """Pós: (BST, hash) com vocabulário base + palavras do documento.
+
+    Cache por revisão: toda edição, desfazer e refazer incrementa
+    ``documento.revisao``; se ela não mudou desde a última construção,
+    devolve os mesmos índices sem reconstruir.
+    """
     if documento.indice_revisao == documento.revisao:
         return documento.indice_bst, documento.indice_hash
     arvore, hash_ = ArvoreBST(), TabelaHash()
@@ -97,6 +104,7 @@ def construir_dicionario(documento):
 
 
 def autocompletar(documento, prefixo, limite=10):
+    """Pós: até ``limite`` palavras com o prefixo, em ordem alfabética (BST)."""
     arvore, _ = construir_dicionario(documento)
     return tuple(palavra for palavra, _ in arvore.prefixo(prefixo.casefold(), limite))
 
@@ -118,26 +126,41 @@ def _distancia(a, b):
     return anterior[-1]
 
 
-def corrigir(palavra, limite=3):
-    """Confere o léxico inicial e sugere até três termos a distância <= 2."""
+def corrigir(palavra, limite=3, documento=None):
+    """Corretor ortográfico apoiado na BST do dicionário.
+
+    Pré: palavra não vazia e limite >= 1.
+    Pós: (True, ()) se a palavra está no dicionário; senão (False, sugestões),
+    com até ``limite`` termos a distância de edição <= 2, do mais próximo
+    para o mais distante e, no empate, em ordem alfabética.
+    O dicionário é o vocabulário base fictício e, se ``documento`` for
+    informado, também as palavras dele (reaproveitando o cache por revisão).
+    """
     if limite < 1:
-        raise ValueError("Limite deve ser positivo")
-    termo = palavra.casefold()
-    dicionario = ArvoreBST()
-    for conhecido in VOCABULARIO_BASE:
-        dicionario.inserir(conhecido)
+        raise PrecondicaoErro("Limite deve ser positivo")
+    termo = palavra.strip().casefold()
+    if not termo:
+        raise PrecondicaoErro("Palavra vazia")
+    if documento is not None:
+        dicionario, _ = construir_dicionario(documento)
+    else:
+        dicionario = ArvoreBST()
+        for conhecido in VOCABULARIO_BASE:
+            dicionario.inserir(conhecido)
     if dicionario.contem(termo):
         return True, ()
-    sugestoes = ListaEstatica(max(1, limite))
-    for conhecido in VOCABULARIO_BASE:
+    sugestoes = ListaEstatica(limite)
+    # em_ordem já entrega os candidatos em ordem alfabética, então basta
+    # posicionar por distância para manter o desempate alfabético.
+    for conhecido, _ in dicionario.em_ordem():
         distancia = _distancia(termo, conhecido)
         if distancia > 2:
             continue
         posicao = 0
-        while posicao < len(sugestoes) and (sugestoes.consultar(posicao)[0], sugestoes.consultar(posicao)[1]) <= (distancia, conhecido):
+        while posicao < len(sugestoes) and sugestoes.consultar(posicao)[0] <= distancia:
             posicao += 1
         if posicao < sugestoes.capacidade:
-            if len(sugestoes) == sugestoes.capacidade:
+            if sugestoes.esta_cheia():
                 sugestoes.remover(len(sugestoes) - 1)
             sugestoes.inserir(posicao, (distancia, conhecido))
     return False, tuple(item[1] for item in sugestoes)

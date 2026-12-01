@@ -11,6 +11,17 @@ class No:
 
 
 class ListaEncadeada:
+    """Lista encadeada simples e dinâmica (itens 2.1 e 2.2).
+
+    Invariantes:
+    - ``inicio`` e ``fim`` são ambos ``None`` se e somente se tamanho == 0.
+    - Seguindo ``proximo`` a partir de ``inicio`` visitam-se exatamente
+      ``tamanho`` nós, e o último deles é ``fim`` (``fim.proximo is None``).
+
+    Custos: inserir no início/fim O(1) (há ponteiro para o fim);
+    inserir/remover no meio, consultar e buscar O(n).
+    """
+
     def __init__(self):
         self.inicio = None
         self.fim = None
@@ -18,6 +29,10 @@ class ListaEncadeada:
 
     def __len__(self):
         return self.tamanho
+
+    def esta_vazia(self):
+        """Pós: True quando a lista não tem nós."""
+        return self.inicio is None
 
     def __iter__(self):
         atual = self.inicio
@@ -53,6 +68,9 @@ class ListaEncadeada:
             self.inserir_fim(valor)
         else:
             anterior = self._no(indice - 1)
+            # O novo nó recebe primeiro o restante da cadeia (anterior.proximo);
+            # só depois o anterior passa a apontar para ele. Invertendo a ordem,
+            # anterior.proximo já seria o novo nó e o restante da lista se perderia.
             anterior.proximo = No(valor, anterior.proximo)
             self.tamanho += 1
 

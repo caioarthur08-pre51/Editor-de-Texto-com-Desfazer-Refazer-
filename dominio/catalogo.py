@@ -28,23 +28,38 @@ class Documento:
 
 
 class Catalogo:
+    """Cadastro de documentos: vetor de registros (item 1.4) sobre ListaEstatica.
+
+    Invariantes:
+    - Nenhum id se repete no vetor.
+    - ``proximo_id`` é maior que todo id já usado, então um id excluído
+      nunca é reaproveitado.
+    - Título e autor de todo registro são textos não vazios.
+    """
+
     def __init__(self, capacidade=100):
         self.registros = ListaEstatica(capacidade)
         self.proximo_id = 1
 
     def criar(self, titulo, autor="Autor fictício", data=None):
-        """Pré: título não vazio e vaga no vetor. Pós: novo registro com id único."""
+        """Pré: título e autor não vazios e vaga no vetor. Pós: novo registro com id único."""
         if not titulo.strip():
             raise PrecondicaoErro("Título vazio")
+        if not autor.strip():
+            raise PrecondicaoErro("Autor vazio")
+        if self.registros.esta_cheia():
+            raise PrecondicaoErro("Cadastro cheio")
         novo = Documento(self.proximo_id, titulo.strip(), autor.strip(), data or date.today().isoformat())
         self.registros.adicionar(novo)
         self.proximo_id += 1
         return novo
 
     def listar(self):
+        """Pós: produz os registros na ordem do vetor, sem alterá-lo."""
         yield from self.registros
 
     def buscar(self, identificador):
+        """Pré: id cadastrado. Pós: devolve o registro (busca sequencial, O(n))."""
         for documento in self.registros:
             if documento.id == identificador:
                 return documento
@@ -58,6 +73,8 @@ class Catalogo:
                 raise PrecondicaoErro("Título vazio")
             documento.titulo = titulo.strip()
         if autor is not None:
+            if not autor.strip():
+                raise PrecondicaoErro("Autor vazio")
             documento.autor = autor.strip()
         return documento
 
