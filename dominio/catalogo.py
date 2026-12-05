@@ -68,14 +68,16 @@ class Catalogo:
     def alterar(self, identificador, titulo=None, autor=None):
         """Pré: registro existe. Pós: atualiza somente os campos fornecidos."""
         documento = self.buscar(identificador)
-        if titulo is not None:
-            if not titulo.strip():
-                raise PrecondicaoErro("Título vazio")
-            documento.titulo = titulo.strip()
-        if autor is not None:
-            if not autor.strip():
-                raise PrecondicaoErro("Autor vazio")
-            documento.autor = autor.strip()
+        novo_titulo = titulo.strip() if titulo is not None else None
+        novo_autor = autor.strip() if autor is not None else None
+        if novo_titulo == "":
+            raise PrecondicaoErro("Título vazio")
+        if novo_autor == "":
+            raise PrecondicaoErro("Autor vazio")
+        if novo_titulo is not None:
+            documento.titulo = novo_titulo
+        if novo_autor is not None:
+            documento.autor = novo_autor
         return documento
 
     def excluir(self, identificador):

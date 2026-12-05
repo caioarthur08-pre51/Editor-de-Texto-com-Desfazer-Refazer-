@@ -90,6 +90,9 @@ class TestCatalogoBordas(unittest.TestCase):
         doc = catalogo.criar("Título", "Autor fictício")
         with self.assertRaises(PrecondicaoErro):
             catalogo.alterar(doc.id, autor="")
+        with self.assertRaises(PrecondicaoErro):
+            catalogo.alterar(doc.id, titulo="Novo título", autor="   ")
+        self.assertEqual((doc.titulo, doc.autor), ("Título", "Autor fictício"))
         for operacao in (catalogo.buscar, catalogo.excluir):
             with self.assertRaises(PrecondicaoErro):
                 operacao(99)

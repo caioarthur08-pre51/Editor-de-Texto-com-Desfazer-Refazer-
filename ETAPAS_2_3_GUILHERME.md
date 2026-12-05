@@ -98,7 +98,7 @@ Arquivos de teste desta etapa: `testes/test_lineares.py` (Etapa 2) e `testes/tes
 | 50.000 | 9,3 ms | 124,4 ms |
 
 - **Consulta exata** ("essa palavra existe?", contagem de frequência): **hash ganha**, O(1) esperado.
-- **Prefixo / ordem alfabética:** **BST ganha**. Ela visita só a faixa do prefixo (tempo quase constante de 10 mil para 50 mil), enquanto a hash olha todas as chaves (cresce linearmente: 5× mais termos, ~5× mais tempo).
+- **Prefixo / ordem alfabética:** a BST foi mais rápida nas medições de 10 mil e 50 mil termos, mas a hash foi mais rápida com 1 mil. A BST visita a faixa do prefixo em ordem; a hash varre todas as chaves. Entre 10 mil e 50 mil termos, o tempo da hash cresceu cerca de 5×, enquanto o da BST ficou próximo de 9 ms nesta execução.
 - **Cuidado:** se o dicionário for inserido **em ordem alfabética**, a BST degenera (altura = V) e perde a vantagem. Daí o bônus AVL.
 
 ---
