@@ -12,6 +12,19 @@ class NoDuplo:
 
 
 class ListaDupla:
+    """Lista duplamente encadeada das linhas do documento (item 2.3).
+
+    Invariantes:
+    - ``inicio.anterior is None`` e ``fim.proximo is None``.
+    - Para todo nó n com sucessor: ``n.proximo.anterior is n``.
+    - Lista vazia: inicio, fim e cursor são ``None`` e indice_cursor == -1.
+    - Lista não vazia: ``cursor`` é um nó da lista e
+      ``consultar(indice_cursor)`` devolve ``cursor.texto``.
+
+    Custos: subir/descer O(1); acesso por índice O(n/2), pois ``_no``
+    parte da ponta mais próxima.
+    """
+
     def __init__(self):
         self.inicio = None
         self.fim = None
@@ -78,6 +91,8 @@ class ListaDupla:
         self.tamanho -= 1
         self.cursor = removido.proximo or removido.anterior
         self.indice_cursor = min(indice, self.tamanho - 1)
+        # Desliga o nó removido para que ninguém navegue a partir dele.
+        removido.anterior = removido.proximo = None
         return removido.texto
 
     def atualizar(self, indice, texto):

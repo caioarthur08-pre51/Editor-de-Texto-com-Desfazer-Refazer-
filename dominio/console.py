@@ -147,7 +147,7 @@ def executar(pasta="dados"):
                 print(f"Hash: {len(indice_hash)} termos, {indice_hash.colisoes} colisões na inserção")
                 print("Exemplo de colisão atual:", indice_hash.primeira_colisao())
                 termo = input("Palavra para correção: ")
-                existe, sugestoes = corrigir(termo)
+                existe, sugestoes = corrigir(termo, documento=doc)
                 print("Conhecida" if existe else f"Desconhecida. Sugestões: {', '.join(sugestoes)}")
             elif opcao == 24:
                 criterio = input("Campo (titulo/palavras): ").strip()

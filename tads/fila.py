@@ -11,6 +11,16 @@ class NoFila:
 
 
 class Fila:
+    """Fila FIFO encadeada (item 2.4): macros e BFS.
+
+    Invariantes:
+    - ``inicio`` e ``fim`` são ambos ``None`` se e somente se tamanho == 0.
+    - Entra-se pelo ``fim`` e sai-se pelo ``inicio``: o primeiro a entrar
+      é o primeiro a sair.
+
+    Custos: enfileirar, desenfileirar e espiar O(1) (ponteiros nas duas pontas).
+    """
+
     def __init__(self):
         self.inicio = None
         self.fim = None
@@ -18,6 +28,16 @@ class Fila:
 
     def __len__(self):
         return self.tamanho
+
+    def esta_vazia(self):
+        """Pós: True quando não há elementos."""
+        return self.inicio is None
+
+    def espiar(self):
+        """Pré: fila não vazia. Pós: retorna o primeiro valor sem removê-lo."""
+        if self.inicio is None:
+            raise PrecondicaoErro("Fila vazia")
+        return self.inicio.valor
 
     def enfileirar(self, valor):
         """Pré: nenhuma. Pós: valor torna-se último na ordem FIFO."""

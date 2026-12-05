@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass
 from tads.erros import PrecondicaoErro
+from tads.fila import Fila
+from tads.pilha import Pilha
 
 
 @dataclass
@@ -13,6 +15,19 @@ class NoBST:
 
 
 class ArvoreBST:
+    """Árvore binária de busca não balanceada (item 2.5): dicionário do editor.
+
+    Invariantes:
+    - Para todo nó n: chaves da subárvore esquerda < n.chave < chaves da direita.
+    - Não há chaves repetidas; inserir chave existente só atualiza o valor.
+    - ``tamanho`` é o número de nós alcançáveis a partir da raiz.
+
+    Custos: inserir, buscar e remover O(h), onde h é a altura.
+    h ≈ log2(n) com chaves em ordem aleatória, mas h = n quando as chaves
+    chegam já ordenadas (a árvore vira uma "lista" só para a direita).
+    O percurso em-ordem devolve as chaves em ordem alfabética.
+    """
+
     def __init__(self):
         self.raiz = None
         self.tamanho = 0
@@ -22,8 +37,7 @@ class ArvoreBST:
 
     def inserir(self, chave, valor=True):
         """Pré: chave textual. Pós: insere ou atualiza preservando a ordem da BST."""
-        if not isinstance(chave, str):
-            raise PrecondicaoErro("Chave deve ser texto")
+        self._validar_chave(chave)
         if self.raiz is None:
             self.raiz = NoBST(chave, valor)
             self.tamanho = 1
@@ -78,6 +92,9 @@ class ArvoreBST:
         if atual is None:
             raise PrecondicaoErro("Chave inexistente")
         valor = atual.valor
+        # Dois filhos: copia o sucessor em ordem (menor chave da subárvore
+        # direita) para este nó e passa a remover o sucessor, que tem no
+        # máximo um filho (à direita). Zero ou um filho: o filho sobe.
         if atual.esquerda is not None and atual.direita is not None:
             pai_sucessor = atual
             sucessor = atual.direita
@@ -97,8 +114,11 @@ class ArvoreBST:
         return valor
 
     def em_ordem(self):
-        """Percurso iterativo para suportar inclusive árvores degeneradas."""
-        from tads.pilha import Pilha
+        """Pós: produz (chave, valor) em ordem crescente: esquerda, raiz, direita.
+
+        Iterativo, com Pilha própria, para não estourar a recursão do Python
+        em árvores degeneradas (altura = n).
+        """
         pilha = Pilha()
         atual = self.raiz
         while atual is not None or len(pilha):
@@ -111,7 +131,6 @@ class ArvoreBST:
 
     def pre_ordem(self):
         """Pós: produz raiz, esquerda e direita sem modificar a árvore."""
-        from tads.pilha import Pilha
         if self.raiz is None:
             return
         pilha = Pilha()
@@ -126,7 +145,6 @@ class ArvoreBST:
 
     def pos_ordem(self):
         """Pós: produz esquerda, direita e raiz sem modificar a árvore."""
-        from tads.pilha import Pilha
         if self.raiz is None:
             return
         entrada, saida = Pilha(), Pilha()
@@ -144,7 +162,6 @@ class ArvoreBST:
 
     def altura(self):
         """Altura em nós; árvore vazia tem altura zero."""
-        from tads.fila import Fila
         if self.raiz is None:
             return 0
         fila = Fila()
@@ -176,7 +193,6 @@ class ArvoreBST:
                     return
 
     def _faixa(self, minimo, maximo):
-        from tads.pilha import Pilha
         pilha = Pilha()
         atual = self.raiz
         while atual is not None or len(pilha):
