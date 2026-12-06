@@ -1,6 +1,6 @@
 import unittest
 
-from dominio.editor import Editor
+from dominio.editor import Editor, Lote
 from tads.erros import PrecondicaoErro
 
 
@@ -338,6 +338,324 @@ class TestFluxoEdicao(unittest.TestCase):
         self.assertEqual(len(self.doc.desfazer), 0)
         self.assertEqual(len(self.doc.refazer), 0)
         self.assertEqual(self.doc.revisao, revisao)
+
+    
+    def test_macro_fifo_e_historico_em_lote(self):
+        self.editor.inserir_linha("Casa azul")
+        self.editor.inserir_linha("Árvore verde")
+        self.editor.mover_cursor("subir")
+
+        revisao = self.doc.revisao
+
+        self.editor.enfileirar_macro("apagar")
+        self.editor.enfileirar_macro("inserir", "Novo jardim")
+        self.editor.enfileirar_macro(
+            "alterar", "Jardim muito florido"
+        )
+
+        # Enfileirar ainda não modifica o documento
+        self.assertEqual(
+            tuple(self.doc.linhas),
+            ("Casa azul", "Árvore verde")
+        )
+        self.assertEqual(len(self.doc.macro), 3)
+        self.assertEqual(self.doc.revisao, revisao)
+        self.assertEqual(len(self.doc.desfazer), 2)
+
+        # Executar os três comandos
+        self.assertEqual(self.editor.executar_macro(), 3)
+
+        self.assertEqual(
+            tuple(self.doc.linhas),
+            ("Árvore verde", "Jardim muito florido")
+        )
+        self.assertEqual(self.doc.numero_palavras, 5)
+        self.assertEqual(self.doc.linhas.indice_cursor, 1)
+        self.assertEqual(len(self.doc.macro), 0)
+        self.assertEqual(len(self.doc.desfazer), 3)
+        self.assertEqual(self.doc.revisao, revisao + 1)
+
+        # Conferir o registro único e a ordem das ações
+        lote = self.doc.desfazer.espiar()
+
+        self.assertIsInstance(lote, Lote)
+        self.assertEqual(
+            tuple(a.tipo for a in lote.acoes),
+            ("apagar", "inserir", "alterar")
+        )
+
+        # Desfazer a macro inteira
+        self.editor.desfazer()
+
+        self.assertEqual(
+            tuple(self.doc.linhas),
+            ("Casa azul", "Árvore verde")
+        )
+        self.assertEqual(self.doc.numero_palavras, 4)
+        self.assertEqual(self.doc.linhas.indice_cursor, 0)
+        self.assertIs(self.doc.refazer.espiar(), lote)
+
+        # Refazer a macro inteira
+        self.editor.refazer()
+
+        self.assertEqual(
+            tuple(self.doc.linhas),
+            ("Árvore verde", "Jardim muito florido")
+        )
+        self.assertEqual(self.doc.numero_palavras, 5)
+        self.assertEqual(self.doc.linhas.indice_cursor, 1)
+        self.assertIs(self.doc.desfazer.espiar(), lote)
+        self.assertEqual(len(self.doc.refazer), 0)
+
+    
+    def test_macro_falha_preserva_estado_e_historico(self):
+        self.editor.inserir_linha("Casa azul")
+        self.editor.inserir_linha("Árvore verde")
+        self.editor.alterar_linha("Árvore muito alta")
+        self.editor.desfazer()
+        self.editor.mover_cursor("subir")
+
+        undo = self.doc.desfazer.topo
+        redo = self.doc.refazer.topo
+        revisao = self.doc.revisao
+
+        # Dois comandos válidos
+        self.editor.enfileirar_macro("apagar")
+        self.editor.enfileirar_macro(
+            "alterar", "Texto temporário"
+        )
+
+        # Terceiro comando inválido
+        self.editor.enfileirar_macro("inserir", 123)
+
+        # Comando pendente que não deve ser executado
+        self.editor.enfileirar_macro(
+            "inserir", "Não deve executar"
+        )
+
+        with self.assertRaises(PrecondicaoErro):
+            self.editor.executar_macro()
+
+        # Verificar restauração do documento
+        self.assertEqual(
+            tuple(self.doc.linhas),
+            ("Casa azul", "Árvore verde")
+        )
+        self.assertEqual(self.doc.linhas.indice_cursor, 0)
+        self.assertEqual(
+            self.doc.linhas.cursor.texto, "Casa azul"
+        )
+        self.assertEqual(self.doc.numero_palavras, 4)
+        self.assertEqual(self.doc.revisao, revisao)
+
+        # Verificar preservação das pilhas
+        self.assertIs(self.doc.desfazer.topo, undo)
+        self.assertIs(self.doc.refazer.topo, redo)
+        self.assertEqual(len(self.doc.desfazer), 2)
+        self.assertEqual(len(self.doc.refazer), 1)
+
+        # Verificar descarte dos comandos pendentes
+        self.assertEqual(len(self.doc.macro), 0)
+        self.assertIsNone(self.doc.macro.inicio)
+        self.assertIsNone(self.doc.macro.fim)
+
+        # O histórico anterior continua utilizável
+        self.editor.refazer()
+
+        self.assertEqual(
+            tuple(self.doc.linhas),
+            ("Casa azul", "Árvore muito alta")
+        )
+        self.assertEqual(self.doc.numero_palavras, 5)
+
+    
+    def test_macro_falha_ao_apagar_documento_vazio(self):
+        self.editor.inserir_linha("Casa azul")
+        self.editor.inserir_linha("Árvore verde")
+
+        revisao = self.doc.revisao
+
+        # Três remoções para um documento de duas linhas
+        for _ in range(3):
+            self.editor.enfileirar_macro("apagar")
+
+        with self.assertRaises(PrecondicaoErro):
+            self.editor.executar_macro()
+
+        self.assertEqual(
+            tuple(self.doc.linhas),
+            ("Casa azul", "Árvore verde")
+        )
+        self.assertEqual(self.doc.linhas.indice_cursor, 1)
+        self.assertEqual(self.doc.numero_palavras, 4)
+        self.assertEqual(self.doc.revisao, revisao)
+        self.assertEqual(len(self.doc.desfazer), 2)
+        self.assertEqual(len(self.doc.refazer), 0)
+        self.assertEqual(len(self.doc.macro), 0)
+
+        # Tentar executar uma macro vazia
+        with self.assertRaises(PrecondicaoErro):
+            self.editor.executar_macro()
+
+        self.assertEqual(self.doc.revisao, revisao)
+
+    
+    def test_copiar_preserva_documento_e_historico(self):
+        self.editor.inserir_linha("Casa azul")
+        self.editor.alterar_linha("Casa nova")
+        self.editor.desfazer()
+
+        revisao = self.doc.revisao
+        undo = self.doc.desfazer.topo
+        redo = self.doc.refazer.topo
+
+        self.assertEqual(
+            self.editor.copiar_linha(), "Casa azul"
+        )
+
+        self.assertEqual(
+            tuple(self.editor.clipboard), ("Casa azul",)
+        )
+        self.assertEqual(
+            tuple(self.doc.linhas), ("Casa azul",)
+        )
+        self.assertEqual(self.doc.linhas.indice_cursor, 0)
+        self.assertEqual(self.doc.numero_palavras, 2)
+        self.assertEqual(self.doc.revisao, revisao)
+
+        self.assertIs(self.doc.desfazer.topo, undo)
+        self.assertIs(self.doc.refazer.topo, redo)
+        self.assertEqual(len(self.doc.desfazer), 1)
+        self.assertEqual(len(self.doc.refazer), 1)
+
+    
+    def test_recortar_colar_e_historico(self):
+        self.editor.inserir_linha("Casa azul")
+        self.editor.inserir_linha("Árvore muito verde")
+
+        # Recortar
+        self.assertEqual(
+            self.editor.recortar_linha(),
+            "Árvore muito verde"
+        )
+        self.assertEqual(
+            tuple(self.doc.linhas), ("Casa azul",)
+        )
+        self.assertEqual(self.doc.numero_palavras, 2)
+        self.assertEqual(self.doc.linhas.indice_cursor, 0)
+        self.assertEqual(
+            self.doc.desfazer.espiar().tipo, "apagar"
+        )
+
+        # Desfazer recorte
+        self.editor.desfazer()
+
+        self.assertEqual(
+            tuple(self.doc.linhas),
+            ("Casa azul", "Árvore muito verde")
+        )
+        self.assertEqual(self.doc.numero_palavras, 5)
+        self.assertEqual(self.doc.linhas.indice_cursor, 1)
+
+        # Refazer recorte
+        self.editor.refazer()
+
+        self.assertEqual(
+            tuple(self.doc.linhas), ("Casa azul",)
+        )
+        self.assertEqual(self.doc.numero_palavras, 2)
+        self.assertEqual(self.doc.linhas.indice_cursor, 0)
+
+        # Colar
+        acao = self.editor.colar_linha()
+
+        self.assertEqual(acao.tipo, "inserir")
+        self.assertEqual(
+            tuple(self.doc.linhas),
+            ("Casa azul", "Árvore muito verde")
+        )
+        self.assertEqual(self.doc.numero_palavras, 5)
+        self.assertEqual(self.doc.linhas.indice_cursor, 1)
+
+        # Desfazer colagem
+        self.editor.desfazer()
+
+        self.assertEqual(
+            tuple(self.doc.linhas), ("Casa azul",)
+        )
+        self.assertEqual(self.doc.numero_palavras, 2)
+
+        # Refazer colagem
+        self.editor.refazer()
+
+        self.assertEqual(
+            tuple(self.doc.linhas),
+            ("Casa azul", "Árvore muito verde")
+        )
+        self.assertEqual(self.doc.numero_palavras, 5)
+
+        # Clipboard permanece disponível
+        self.assertEqual(
+            tuple(self.editor.clipboard),
+            ("Árvore muito verde",)
+        )
+
+    
+    def test_clipboard_sexto_recorte_e_bordas(self):
+        # Operações inválidas no estado inicial
+        for operacao in (
+            self.editor.copiar_linha,
+            self.editor.recortar_linha,
+            self.editor.colar_linha
+        ):
+            with self.assertRaises(PrecondicaoErro):
+                operacao()
+
+        self.assertEqual(self.doc.revisao, 0)
+        self.assertEqual(len(self.doc.desfazer), 0)
+
+        # Inserir e recortar seis linhas
+        for i in range(6):
+            self.editor.inserir_linha(f"Linha {i}")
+            self.editor.recortar_linha()
+
+        # Apenas os cinco recortes mais recentes
+        self.assertEqual(
+            self.editor.clipboard.capacidade, 5
+        )
+        self.assertEqual(
+            tuple(self.editor.clipboard),
+            tuple(f"Linha {i}" for i in range(1, 6))
+        )
+
+        revisao = self.doc.revisao
+
+        # Tentar acessar um recorte inexistente
+        with self.assertRaises(PrecondicaoErro):
+            self.editor.colar_linha(5)
+
+        self.assertEqual(tuple(self.doc.linhas), ())
+        self.assertEqual(self.doc.linhas.indice_cursor, -1)
+        self.assertEqual(self.doc.numero_palavras, 0)
+        self.assertEqual(self.doc.revisao, revisao)
+        self.assertEqual(len(self.doc.desfazer), 12)
+        self.assertEqual(len(self.doc.refazer), 0)
+
+        # Colar um recorte anterior pelo índice
+        self.editor.colar_linha(0)
+
+        self.assertEqual(
+            tuple(self.doc.linhas), ("Linha 1",)
+        )
+        self.assertEqual(self.doc.numero_palavras, 1)
+
+
+
+
+
+
+
+    
 
 
 
