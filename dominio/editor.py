@@ -1,14 +1,13 @@
 """Camada de aplicação: operações em linhas, undo/redo e macros transacionais."""
 
 from dataclasses import dataclass
-import re
 from typing import Optional
 from tads.lista_estatica import ListaEstatica
 from tads.lista_encadeada import ListaEncadeada
 from tads.pilha import Pilha
 from tads.erros import PrecondicaoErro
 from dominio.catalogo import Catalogo
-from dominio.texto import palavras, contar_palavras
+from dominio.texto import PADRAO_PALAVRA, palavras, contar_palavras
 
 
 @dataclass
@@ -129,12 +128,30 @@ class Editor:
             indice_recorte = len(self.clipboard) - 1
         return self.inserir_linha(self.clipboard.consultar(indice_recorte))
 
-    def localizar(self, termo):
-        """Percorre palavras de cada linha pela lista simples e produz (linha, ocorrências)."""
-        procurado = termo.casefold()
+    @staticmethod
+    def _palavra_procurada(termo):
+        """Pré: termo é exatamente uma palavra pela regra de ``palavras``.
+
+        Pós: devolve a forma normalizada (casefold) usada nas comparações.
+        Localizar e substituir usam esta mesma validação, então aceitam
+        e rejeitam exatamente os mesmos termos.
+        """
+        if not isinstance(termo, str):
+            raise PrecondicaoErro("Informe uma palavra válida")
+        procurado = termo.strip().casefold()
         termos = palavras(procurado)
         if len(termos) != 1 or termos.consultar(0) != procurado:
             raise PrecondicaoErro("Informe uma palavra válida")
+        return procurado
+
+    def localizar(self, termo):
+        """Complementar: produz (índice da linha, ocorrências) para cada linha com o termo.
+
+        Compara palavra inteira pela tokenização comum: ignora maiúsculas,
+        não conta ``casado`` nem ``casa-azul`` ao procurar ``casa``.
+        Linhas sem ocorrência não aparecem; termo ausente produz nada.
+        """
+        procurado = self._palavra_procurada(termo)
         for indice, linha in enumerate(self._documento().linhas):
             ocorrencias = 0
             for palavra in palavras(linha):
@@ -143,26 +160,46 @@ class Editor:
             if ocorrencias:
                 yield indice, ocorrencias
 
+    @staticmethod
+    def _trocar_palavra(linha, procurado, substituto):
+        """Pós: (nova linha, quantidade) trocando só tokens iguais a ``procurado``.
+
+        Percorre os mesmos trechos que ``palavras`` reconhece (PADRAO_PALAVRA);
+        o que não é palavra (espaços, pontuação, números) é copiado intacto.
+        """
+        partes = ListaEncadeada()
+        inicio = 0
+        quantidade = 0
+        for ocorrencia in PADRAO_PALAVRA.finditer(linha):
+            if ocorrencia.group().casefold() == procurado:
+                partes.inserir_fim(linha[inicio:ocorrencia.start()])
+                partes.inserir_fim(substituto)
+                inicio = ocorrencia.end()
+                quantidade += 1
+        partes.inserir_fim(linha[inicio:])
+        return "".join(partes), quantidade
+
     def substituir_todas(self, termo, substituto):
-        """Complementar: substitui palavra inteira, conta ocorrências e desfaz como lote."""
-        termos = palavras(termo)
-        if not termo or len(termos) != 1 or termos.consultar(0) != termo.casefold() or not substituto:
-            raise PrecondicaoErro("Termo ou substituto inválido")
+        """Complementar: substitui palavra inteira em todas as linhas.
+
+        Pré: termo é uma palavra válida; substituto é texto não vazio e sem
+        quebra de linha (uma quebra transformaria uma linha em duas no disco).
+        Pós: devolve o total de trocas, sempre igual à soma do ``localizar``.
+        Todas as linhas alteradas viram um único Lote: um desfazer reverte tudo.
+        """
+        procurado = self._palavra_procurada(termo)
+        if not isinstance(substituto, str) or not substituto.strip():
+            raise PrecondicaoErro("Substituto vazio")
+        if "\n" in substituto or "\r" in substituto:
+            raise PrecondicaoErro("Substituto não pode ter quebra de linha")
         documento = self._documento()
         linhas = documento.linhas
         cursor_antes = linhas.indice_cursor
-        padrao = re.compile(r"(?<![\w-])" + re.escape(termo) + r"(?![\w-])", re.IGNORECASE)
         acoes = ListaEncadeada()
         total = 0
         for indice in range(len(linhas)):
             antigo = linhas.consultar(indice)
-            ocorrencias_lista = 0
-            for palavra in palavras(antigo):
-                if palavra == termo.casefold():
-                    ocorrencias_lista += 1
-            if not ocorrencias_lista:
-                continue
-            novo, quantidade = padrao.subn(lambda _: substituto, antigo)
+            novo, quantidade = self._trocar_palavra(antigo, procurado, substituto)
             if quantidade:
                 linhas.atualizar(indice, novo)
                 acoes.inserir_fim(Acao("alterar", indice, antigo, novo, indice, indice))
