@@ -39,6 +39,7 @@ class TabelaHash:
 
     @property
     def capacidade(self):
+        """Pós: devolve o número atual de baldes, inclusive após redimensionar."""
         return len(self._baldes)
 
     @property

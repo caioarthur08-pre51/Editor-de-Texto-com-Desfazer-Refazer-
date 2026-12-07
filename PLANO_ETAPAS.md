@@ -17,7 +17,7 @@ O enunciado informa entrega em **09/12/2026 às 23h59** e defesa no mesmo dia. C
 | 5 | Letícia Costa | Integrar edição por linha, cursor, pilhas de undo/redo e macros em fila. Evidência: cenário de demonstração e reversão de lote falho. | Fluxo de edição e histórico de ações |
 | 6 | Larissa Costa | Revisar as cinco ordenações, duas buscas e seus usos no cadastro; executar e conferir os benchmarks. Evidência: CSVs, gráficos e conferência de resultados. | Algoritmos e desempenho |
 | 7 | Guilherme Almeida | Revisar as duas complementares: substituir com contagem e histórico de versões salvas. Evidência: comandos, persistência e testes de restauração. | Funcionalidades complementares |
-| 8 | Larissa Costa | Integrar fluxos de console, ampliar testes e conferir README em ambiente limpo. Evidência: execução reproduzível e testes verdes. | Integração e qualidade |
+| 8 | Caio Rocha | Integrar fluxos de console, ampliar testes e conferir README em ambiente limpo. Evidência: execução reproduzível e testes verdes. | Integração e qualidade |
 | 9 | Caio Rocha | Auditar os 15 itens, regras de uso da linguagem, exemplos fictícios, commits reais e lacunas antes do relatório. Evidência: checklist de conformidade. | Auditoria técnica da entrega |
 | 10 | Letícia Costa | Redigir relatório de 8 a 12 páginas com funções reais, três TADs especificados, complexidades e resultados medidos. Evidência: PDF revisado. | Redação e análise técnica |
 | 11 | Guilherme Almeida | Conferir estudo ENADE, balanceamento da BST, declaração de IA, divisão efetiva de tarefas e os quatro produtos finais. Evidência: revisão cruzada do PDF e repositório. | Revisão final e conformidade |
@@ -25,10 +25,10 @@ O enunciado informa entrega em **09/12/2026 às 23h59** e defesa no mesmo dia. C
 
 ## Títulos consolidados após a distribuição
 
-- **Caio Rocha — Coordenação técnica e defesa:** etapas 1, 9 e 12 reúnem requisitos, auditoria da entrega e preparação da defesa depois do aceite.
+- **Caio Rocha — Coordenação técnica, integração e defesa:** etapas 1, 8, 9 e 12 reúnem requisitos, integração, auditoria da entrega e preparação da defesa depois do aceite.
 - **Guilherme Almeida — Estruturas e conformidade funcional:** etapas 2, 3, 7 e 11 reúnem TADs lineares, índices, complementares e revisão final.
 - **Letícia Costa — Fluxo de edição e documentação:** etapas 5 e 10 reúnem histórico de ações e relatório técnico.
-- **Larissa Costa — Análise de dados e desempenho:** etapas 4, 6 e 8 reúnem grafo, IA/CD, benchmark e integração.
+- **Larissa Costa — Análise de dados e desempenho:** etapas 4 e 6 reúnem grafo, IA/CD e benchmark.
 
 ## Portão para preparar a defesa
 

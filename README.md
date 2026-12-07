@@ -39,7 +39,7 @@ O editor opera **por linha**, sem edição individual de caracteres. As pilhas g
 python -m unittest discover -s testes -v
 ```
 
-Os testes cobrem os nove TADs, limites de capacidade, elementos ausentes, as cinco ordenações, as duas buscas, edição, undo/redo, falha transacional de macros, persistência e análise textual.
+Os testes cobrem os nove TADs, limites de capacidade, elementos ausentes, as cinco ordenações, as duas buscas, edição, undo/redo, falha transacional de macros, persistência e análise textual. `testes/test_console_integracao.py` percorre as 28 opções do menu e a saída em duas sessões, com documentos fictícios em um diretório temporário. O teste pode ser executado sozinho com `python -m unittest testes.test_console_integracao -v`.
 
 ## Benchmark
 
@@ -75,6 +75,7 @@ O gerador exige as 45 medições de ordenação, as comparações de busca/prefi
 - `PLANO_ETAPAS.md`: divisão **planejada** do trabalho e critérios de conclusão.
 - `MATRIZ_REQUISITOS.md`: correspondência dos 15 itens do PDF com funções, provas e decisões auditadas na Etapa 1.
 - `CONTRIBUICOES.md`: registro a preencher com mudanças e commits reais antes da entrega.
+- `docs/etapa8_integracao.md` e `docs/etapa9_auditoria.md`: execução reproduzível e checklist atualizado dos 15 requisitos.
 - `GUIA_REPERTORIO.md`: tópicos e perguntas para cada integrante estudar o código real; não é o roteiro da defesa.
 - `relatorio/`: relatório técnico baseado nas medições efetivas.
 
