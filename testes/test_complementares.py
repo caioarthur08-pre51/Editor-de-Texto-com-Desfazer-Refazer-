@@ -187,6 +187,21 @@ class TestVersoes(unittest.TestCase):
         recarregado = self.armazenamento.carregar()
         self.assertEqual(tuple(recarregado.catalogo.buscar(self.doc.id).linhas), ("ok",))
 
+    def test_versao_nao_e_criada_se_outro_documento_impede_salvamento(self):
+        self.editor.inserir_linha("texto válido")
+        self.editor.criar_documento("Outro", "Autor fictício")
+        self.editor.inserir_linha("linha\ninválida")
+        self.editor.selecionar_documento(self.doc.id)
+
+        with self.assertRaises(PrecondicaoErro):
+            self.armazenamento.salvar_versao(self.editor)
+
+        self.assertEqual(self.doc.proxima_versao, 1)
+        self.assertEqual(self.armazenamento.listar_versoes(self.doc), ())
+        versao = Path(self.pasta.name) / "versoes" / str(self.doc.id) / "v0001.txt"
+        self.assertFalse(versao.exists())
+        self.assertFalse(versao.with_suffix(".json").exists())
+
     def test_arquivo_adulterado_e_detectado(self):
         self.editor.inserir_linha("uma linha")
         destino = self.armazenamento.salvar_versao(self.editor)

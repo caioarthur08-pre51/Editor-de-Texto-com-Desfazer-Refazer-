@@ -9,8 +9,8 @@ As duas funcionalidades complementares escolhidas pela equipe para o Tema 2 são
 
 Como verificar:
 ```
-python -m unittest testes.test_complementares -v   # 18 testes da etapa
-python -m unittest discover -s testes              # suíte inteira (80 testes)
+python -m unittest testes.test_complementares -v   # 19 testes da etapa
+python -m unittest discover -s testes              # suíte inteira (81 testes)
 python -m exemplos.demo_etapa7                     # demonstração pelo console real
 ```
 
@@ -44,6 +44,7 @@ Por isso, procurando `casa`:
 - `ler_versao` confere se a versão existe (0, negativo ou não salva → "Versão N inexistente") e se o número de linhas do `.txt` bate com o registrado. Um arquivo adulterado é detectado.
 - `restaurar_versao` troca o texto inteiro por um **Lote** de ações (apaga as linhas atuais e insere as da versão). Assim a restauração **entra no desfazer da sessão** e a contagem de palavras é recalculada. Restaurar uma versão idêntica ao texto atual é recusado, para não empilhar um desfazer que não faz nada.
 - **Documento vazio × linha em branco.** O `.txt` de um documento vazio e o de uma única linha em branco são iguais (arquivo vazio). Quem diferencia é o `numero_linhas` gravado no JSON: 0 → `()`, 1 → `("",)`.
+- Antes de criar os arquivos de uma versão, `salvar_versao` valida todas as linhas do catálogo. Se outro documento impedir o salvamento, não cria uma versão parcial nem avança `proxima_versao`.
 
 ## 3. O que fica na memória e o que fica no disco
 
@@ -64,6 +65,7 @@ Consequência, mostrada na execução 2 abaixo: depois de reabrir o programa, o 
 | Substituição de várias linhas é desfeita/refeita como uma única ação | `TestSubstituir.test_lote_unico_de_undo_e_redo`; demonstração (um `14` reverte as 4 trocas) |
 | Versão salva sobrevive ao encerramento e pode ser lida/restaurada | `TestOutraExecucao.test_versao_sobrevive_ao_encerramento`, que salva num processo Python, encerra e confere título, autor, linhas, id, contagem e versão **em outro processo**; demonstração, execução 2 |
 | Restauração altera contagem e pode ser desfeita sem corromper o documento | `TestVersoes.test_restaurar_altera_contagem_e_pode_ser_desfeita`, `test_documento_vazio_e_linhas_em_branco`; demonstração (20 → 17 → 20 palavras) |
+| Falha de validação em outro documento não cria versão parcial | `TestVersoes.test_versao_nao_e_criada_se_outro_documento_impede_salvamento` |
 
 ## 5. Demonstração com texto fictício (antes e depois)
 

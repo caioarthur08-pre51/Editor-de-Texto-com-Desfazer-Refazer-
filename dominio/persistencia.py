@@ -103,6 +103,10 @@ class Persistencia:
         """
         documento = editor._documento()
         texto = _texto_do_documento(documento)
+        # A gravação do catálogo valida todos os documentos. Faça a mesma
+        # verificação antes de criar arquivos da versão ou avançar o contador.
+        for outro in editor.catalogo.listar():
+            _texto_do_documento(outro)
         pasta_versoes = self._pasta_versoes(documento.id)
         pasta_versoes.mkdir(parents=True, exist_ok=True)
         numero = documento.proxima_versao
