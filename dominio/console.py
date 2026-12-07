@@ -171,7 +171,8 @@ def executar(pasta="dados"):
                 ALGORITMOS[-1](vetor, lambda d: d.titulo.casefold())
                 print("Binária:", binaria(vetor, titulo, lambda d: d.titulo.casefold()))
             elif opcao == 26:
-                print(f"Versão salva: {armazenamento.salvar_versao(editor)}")
+                destino = armazenamento.salvar_versao(editor)
+                print(f"Versão salva: {destino.relative_to(armazenamento.pasta).as_posix()}")
             elif opcao == 27:
                 versoes = armazenamento.listar_versoes(editor._documento())
                 if not versoes:
