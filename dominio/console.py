@@ -114,7 +114,13 @@ def executar(pasta="dados"):
                     total += quantidade
                 print(f"Total: {total}")
             elif opcao == 19:
-                print(f"Substituições: {editor.substituir_todas(input('Palavra: '), input('Substituto: '))}")
+                termo, substituto = input("Palavra: "), input("Substituto: ")
+                antes = tuple(editor._documento().linhas)
+                total = editor.substituir_todas(termo, substituto)
+                for indice, (original, atual) in enumerate(zip(antes, editor._documento().linhas), 1):
+                    if original != atual:
+                        print(f"Linha {indice}: {original!r} -> {atual!r}")
+                print(f"Substituições: {total}" + (" (um desfazer reverte todas)" if total else ""))
             elif opcao == 20:
                 doc = editor._documento()
                 print(f"Linhas: {len(doc.linhas)} | palavras: {doc.numero_palavras} | distintas: {len(vocabulario(doc))}")
@@ -167,7 +173,11 @@ def executar(pasta="dados"):
             elif opcao == 26:
                 print(f"Versão salva: {armazenamento.salvar_versao(editor)}")
             elif opcao == 27:
-                print(f"Versões disponíveis: 1 a {editor._documento().proxima_versao - 1}")
+                versoes = armazenamento.listar_versoes(editor._documento())
+                if not versoes:
+                    raise PrecondicaoErro("Nenhuma versão salva para este documento")
+                for numero, data_hora, total_linhas, total_palavras in versoes:
+                    print(f"v{numero}  {data_hora}  {total_linhas} linha(s)  {total_palavras} palavra(s)")
                 numero = _inteiro("Número da versão: ")
                 linhas = armazenamento.ler_versao(editor._documento().id, numero)
                 for indice, linha in enumerate(linhas, 1):
