@@ -33,6 +33,7 @@ class ListaEstatica:
 
     @property
     def capacidade(self):
+        """Pós: devolve a capacidade fixa, inclusive quando a lista está vazia."""
         return len(self._dados)
 
     def __len__(self):
