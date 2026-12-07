@@ -29,7 +29,7 @@ class TestFluxoEdicao(unittest.TestCase):
         self.assertEqual(len(self.doc.refazer), 0)
         self.assertEqual(self.doc.revisao, revisao_anterior)
 
-    
+
     def test_alteracao_invalida_preserva_historico(self):
         self.editor.inserir_linha("Casa azul")
         self.editor.alterar_linha("Casa nova")
@@ -53,7 +53,7 @@ class TestFluxoEdicao(unittest.TestCase):
         self.assertIs(self.doc.refazer.espiar(), redo)
         self.assertEqual(self.doc.revisao, revisao)
 
-    
+
     def test_edicao_no_meio_e_deltas(self):
         self.editor.inserir_linha("Casa azul")
         self.editor.inserir_linha("Árvore verde")
@@ -112,7 +112,7 @@ class TestFluxoEdicao(unittest.TestCase):
 
         self.assertEqual(len(self.doc.desfazer), 5)
 
-    
+
     def test_remocao_da_unica_linha(self):
         self.editor.inserir_linha("Casa azul")
         self.editor.apagar_linha()
@@ -134,7 +134,7 @@ class TestFluxoEdicao(unittest.TestCase):
         self.assertEqual(len(self.doc.refazer), 0)
         self.assertEqual(self.doc.revisao, revisao)
 
-    
+
     def test_undo_redo_sequencial_e_nova_edicao(self):
         self.editor.inserir_linha("Casa azul")
         self.editor.inserir_linha("Árvore verde")
@@ -183,7 +183,7 @@ class TestFluxoEdicao(unittest.TestCase):
         with self.assertRaises(PrecondicaoErro):
             self.editor.refazer()
 
-    
+
     def test_historico_lifo_ate_esvaziar_e_reconstruir(self):
         primeira = self.editor.inserir_linha("Casa azul")
         segunda = self.editor.inserir_linha("Árvore verde")
@@ -235,7 +235,7 @@ class TestFluxoEdicao(unittest.TestCase):
         self.assertIs(self.doc.desfazer.espiar(), segunda)
         self.assertEqual(len(self.doc.refazer), 0)
 
-    
+
     def test_navegacao_nao_altera_historico(self):
         self.editor.inserir_linha("Casa azul")
         self.editor.inserir_linha("Árvore verde")
@@ -288,7 +288,7 @@ class TestFluxoEdicao(unittest.TestCase):
         self.assertIs(self.doc.desfazer.topo, undo)
         self.assertIs(self.doc.refazer.topo, redo)
 
-    
+
     def test_undo_redo_restaura_cursor_da_acao(self):
         self.editor.inserir_linha("Casa azul")
         self.editor.inserir_linha("Árvore verde")
@@ -324,7 +324,7 @@ class TestFluxoEdicao(unittest.TestCase):
         self.assertEqual(linhas.cursor.texto, "Novo jardim")
         self.assertEqual(self.doc.numero_palavras, 6)
 
-    
+
     def test_cursor_em_documento_vazio(self):
         revisao = self.doc.revisao
 
@@ -339,7 +339,7 @@ class TestFluxoEdicao(unittest.TestCase):
         self.assertEqual(len(self.doc.refazer), 0)
         self.assertEqual(self.doc.revisao, revisao)
 
-    
+
     def test_macro_fifo_e_historico_em_lote(self):
         self.editor.inserir_linha("Casa azul")
         self.editor.inserir_linha("Árvore verde")
@@ -407,7 +407,7 @@ class TestFluxoEdicao(unittest.TestCase):
         self.assertIs(self.doc.desfazer.espiar(), lote)
         self.assertEqual(len(self.doc.refazer), 0)
 
-    
+
     def test_macro_falha_preserva_estado_e_historico(self):
         self.editor.inserir_linha("Casa azul")
         self.editor.inserir_linha("Árvore verde")
@@ -468,7 +468,7 @@ class TestFluxoEdicao(unittest.TestCase):
         )
         self.assertEqual(self.doc.numero_palavras, 5)
 
-    
+
     def test_macro_falha_ao_apagar_documento_vazio(self):
         self.editor.inserir_linha("Casa azul")
         self.editor.inserir_linha("Árvore verde")
@@ -499,7 +499,7 @@ class TestFluxoEdicao(unittest.TestCase):
 
         self.assertEqual(self.doc.revisao, revisao)
 
-    
+
     def test_copiar_preserva_documento_e_historico(self):
         self.editor.inserir_linha("Casa azul")
         self.editor.alterar_linha("Casa nova")
@@ -528,7 +528,7 @@ class TestFluxoEdicao(unittest.TestCase):
         self.assertEqual(len(self.doc.desfazer), 1)
         self.assertEqual(len(self.doc.refazer), 1)
 
-    
+
     def test_recortar_colar_e_historico(self):
         self.editor.inserir_linha("Casa azul")
         self.editor.inserir_linha("Árvore muito verde")
@@ -600,7 +600,7 @@ class TestFluxoEdicao(unittest.TestCase):
             ("Árvore muito verde",)
         )
 
-    
+
     def test_clipboard_sexto_recorte_e_bordas(self):
         # Operações inválidas no estado inicial
         for operacao in (
@@ -648,17 +648,6 @@ class TestFluxoEdicao(unittest.TestCase):
             tuple(self.doc.linhas), ("Linha 1",)
         )
         self.assertEqual(self.doc.numero_palavras, 1)
-
-
-
-
-
-
-
-    
-
-
-
 
 
 if __name__ == "__main__":

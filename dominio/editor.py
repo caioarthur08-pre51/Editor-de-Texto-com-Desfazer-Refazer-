@@ -60,7 +60,7 @@ class Editor:
         documento.numero_palavras = contar_palavras(documento)
         documento.revisao += 1
 
-    
+
     def _inserir(self, texto):
         if not isinstance(texto, str):
             raise PrecondicaoErro("O texto da linha deve ser uma string")
@@ -78,7 +78,7 @@ class Editor:
         self._registrar(acao)
         return acao
 
-    
+
     def _alterar(self, texto):
         if not isinstance(texto, str):
             raise PrecondicaoErro("O texto da linha deve ser uma string")
