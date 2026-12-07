@@ -1,7 +1,7 @@
 tamanho,cenario,altura,ns_por_busca
-1000,ordenada,1000,34273.0
-1000,aleatoria,22,209.8
-3000,ordenada,3000,98717.2
-3000,aleatoria,26,251.6
-5000,ordenada,5000,167908.8
-5000,aleatoria,30,339.4
+1000,ordenada,1000,94426.2
+1000,aleatoria,22,541.2
+3000,ordenada,3000,296404.0
+3000,aleatoria,26,721.2
+5000,ordenada,5000,505983.8
+5000,aleatoria,30,918.2
