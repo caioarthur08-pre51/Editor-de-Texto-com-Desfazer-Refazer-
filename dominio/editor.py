@@ -60,7 +60,11 @@ class Editor:
         documento.numero_palavras = contar_palavras(documento)
         documento.revisao += 1
 
+
     def _inserir(self, texto):
+        if not isinstance(texto, str):
+            raise PrecondicaoErro("O texto da linha deve ser uma string")
+
         documento = self._documento()
         linhas = documento.linhas
         antes = linhas.indice_cursor
@@ -68,18 +72,24 @@ class Editor:
         linhas.inserir(indice, texto)
         return Acao("inserir", indice, None, texto, antes, indice)
 
+
     def inserir_linha(self, texto):
         acao = self._inserir(texto)
         self._registrar(acao)
         return acao
 
+
     def _alterar(self, texto):
+        if not isinstance(texto, str):
+            raise PrecondicaoErro("O texto da linha deve ser uma string")
+
         linhas = self._documento().linhas
         indice = linhas.indice_cursor
         if indice < 0:
             raise PrecondicaoErro("Documento sem linha selecionada")
         anterior = linhas.atualizar(indice, texto)
         return Acao("alterar", indice, anterior, texto, indice, indice)
+
 
     def alterar_linha(self, texto):
         acao = self._alterar(texto)
