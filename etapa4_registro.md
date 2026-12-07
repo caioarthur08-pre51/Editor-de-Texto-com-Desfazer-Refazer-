@@ -1,6 +1,6 @@
 # Etapa 4 — Análise textual e grafo: registro de evidências
 
-Responsável: Larissa Costa · Branch: `etapa4-analise-textual` 
+Responsável: Larissa Costa · Branch: `etapa4-analise-textual`
 
 **Uso de IA:** o Claude (Anthropic) foi usado para sugerir a estrutura dos testes e redigir o rascunho do registro. Os testes foram executados e validados por Larissa Costa, e o cálculo manual do Jaccard e os percursos BFS/DFS foram conferidos com a saída real do código.
 
@@ -41,7 +41,7 @@ Total: **14 palavras**.
 
 Execução: `python -m unittest discover -s testes -v`
 
-Resultado: `OK (skipped=1)` — [número da linha "Ran 99 tests"]. O teste ignorado é o de acento decomposto (NFC), mantido desativado de propósito.
+Resultado da revisão isolada da Etapa 4: 99 testes executados, 98 aprovados e 1 ignorado (`OK (skipped=1)`). O teste ignorado é o de acento decomposto (NFC), mantido desativado de propósito.
 
 ---
 
@@ -127,7 +127,7 @@ Convenções: dois vocabulários vazios → 1,0 · um vazio e outro não → 0,0
 
 ---
 
-## 6. Pendências e observações
+## 6. Verificações e observações
 
-- **Pendência:** [busca segue a tokenização? ...] → A busca (localizar) segue a mesma tokenização, confirmado pelo test_busca.py
+- **Busca e tokenização:** a busca (`localizar`) segue a mesma tokenização, conforme `testes/test_busca.py`.
 - **Normalização NFC:** `palavras()` não normaliza; texto com acento decomposto (`a` + acento combinante) quebra a palavra. Há um teste ignorado em `test_texto.py` para ativar se a equipe decidir normalizar.
