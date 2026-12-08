@@ -1,0 +1,1 @@
+"""Medições reproduzíveis de desempenho."""
