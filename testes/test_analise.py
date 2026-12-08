@@ -52,6 +52,11 @@ class TestJaccard(unittest.TestCase):
         self.assertEqual(comparar(doc("Casa"), doc("casa"))[3], 1.0)
         self.assertEqual(comparar(doc("arvore"), doc("árvore"))[3], 0.0)
 
+    def test_acento_decomposto_concorda_em_frequencia_e_jaccard(self):
+        self.assertEqual(freq(doc("a\u0301rvore árvore arvore")),
+                         {"árvore": 2, "arvore": 1})
+        self.assertEqual(comparar(doc("a\u0301rvore"), doc("árvore"))[3], 1.0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -32,9 +32,13 @@ class TestTokenizacao(unittest.TestCase):
     def test_contar_palavras(self):
         self.assertEqual(contar_palavras(doc("um dois", "três", "")), 3)
 
-    @unittest.skip("Ative depois de normalizar NFC no início de palavras()")
     def test_acento_decomposto_equivale_ao_composto(self):
-        self.assertEqual(list(palavras("a\u0301rvore")), ["árvore"])
+        self.assertEqual(list(palavras("a\u0301rvore árvore arvore")),
+                         ["árvore", "árvore", "arvore"])
+
+    def test_hifen_e_marcas_unicode_mantem_limites_da_palavra(self):
+        self.assertEqual(list(palavras("pre\u0301-casa -a\u0301 a\u0301- 2a\u0301 _a\u0301")),
+                         ["pré-casa", "á", "á", "á", "á"])
 
 
 class TestMatrizLetras(unittest.TestCase):

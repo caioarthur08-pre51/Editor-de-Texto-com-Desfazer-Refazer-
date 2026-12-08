@@ -108,6 +108,17 @@ class TestSubstituir(unittest.TestCase):
         self.assertEqual(self.editor.substituir_todas("azul", "verde claro"), 1)
         self.assertEqual(self.doc.linhas.consultar(0), "A casa verde claro.")
 
+    def test_acento_decomposto_localiza_substitui_e_desfaz(self):
+        original = "a\u0301rvore, ÁRVORE; arvore e pré-árvore"
+        self.editor.inserir_linha(original)
+        self.assertEqual(total_localizado(self.editor, "árvore"), 2)
+        self.assertEqual(total_localizado(self.editor, "a\u0301rvore"), 2)
+        self.assertEqual(self.editor.substituir_todas("a\u0301rvore", "planta"), 2)
+        self.assertEqual(self.doc.linhas.consultar(4),
+                         "planta, planta; arvore e pré-árvore")
+        self.editor.desfazer()
+        self.assertEqual(self.doc.linhas.consultar(4), original)
+
 
 class TestVersoes(unittest.TestCase):
     def setUp(self):

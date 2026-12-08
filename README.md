@@ -39,7 +39,7 @@ O editor opera **por linha**, sem edição individual de caracteres. As pilhas g
 python -m unittest discover -s testes -v
 ```
 
-Os testes cobrem os nove TADs, limites de capacidade, elementos ausentes, as cinco ordenações, as duas buscas, edição, undo/redo, falha transacional de macros, persistência e análise textual. `testes/test_console_integracao.py` percorre as 28 opções do menu e a saída em duas sessões, com documentos fictícios em um diretório temporário. O teste pode ser executado sozinho com `python -m unittest testes.test_console_integracao -v`.
+Os testes cobrem os nove TADs, limites de capacidade, elementos ausentes, as cinco ordenações, as duas buscas, edição, undo/redo, falha transacional de macros, persistência e análise textual. A tokenização normaliza palavras Unicode em NFC sem remover acentos; localização, substituição, frequência, Jaccard, autocompletar e corretor seguem essa regra. `testes/test_console_integracao.py` percorre as 28 opções do menu e a saída em duas sessões, com documentos fictícios em um diretório temporário. O teste pode ser executado sozinho com `python -m unittest testes.test_console_integracao -v`.
 
 ## Benchmark
 

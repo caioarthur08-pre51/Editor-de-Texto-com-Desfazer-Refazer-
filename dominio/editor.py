@@ -7,7 +7,7 @@ from tads.lista_encadeada import ListaEncadeada
 from tads.pilha import Pilha
 from tads.erros import PrecondicaoErro
 from dominio.catalogo import Catalogo
-from dominio.texto import PADRAO_PALAVRA, palavras, contar_palavras
+from dominio.texto import palavras, contar_palavras, normalizar_palavra, trechos_palavras
 
 
 @dataclass
@@ -142,13 +142,13 @@ class Editor:
     def _palavra_procurada(termo):
         """Pré: termo é exatamente uma palavra pela regra de ``palavras``.
 
-        Pós: devolve a forma normalizada (casefold) usada nas comparações.
+        Pós: devolve a forma normalizada (casefold e NFC) usada nas comparações.
         Localizar e substituir usam esta mesma validação, então aceitam
         e rejeitam exatamente os mesmos termos.
         """
         if not isinstance(termo, str):
             raise PrecondicaoErro("Informe uma palavra válida")
-        procurado = termo.strip().casefold()
+        procurado = normalizar_palavra(termo.strip())
         termos = palavras(procurado)
         if len(termos) != 1 or termos.consultar(0) != procurado:
             raise PrecondicaoErro("Informe uma palavra válida")
@@ -174,17 +174,17 @@ class Editor:
     def _trocar_palavra(linha, procurado, substituto):
         """Pós: (nova linha, quantidade) trocando só tokens iguais a ``procurado``.
 
-        Percorre os mesmos trechos que ``palavras`` reconhece (PADRAO_PALAVRA);
+        Percorre os mesmos trechos que ``palavras`` reconhece;
         o que não é palavra (espaços, pontuação, números) é copiado intacto.
         """
         partes = ListaEncadeada()
         inicio = 0
         quantidade = 0
-        for ocorrencia in PADRAO_PALAVRA.finditer(linha):
-            if ocorrencia.group().casefold() == procurado:
-                partes.inserir_fim(linha[inicio:ocorrencia.start()])
+        for comeco, fim in trechos_palavras(linha):
+            if normalizar_palavra(linha[comeco:fim]) == procurado:
+                partes.inserir_fim(linha[inicio:comeco])
                 partes.inserir_fim(substituto)
-                inicio = ocorrencia.end()
+                inicio = fim
                 quantidade += 1
         partes.inserir_fim(linha[inicio:])
         return "".join(partes), quantidade
