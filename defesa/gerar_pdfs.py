@@ -2,7 +2,8 @@
 
 Execute na raiz do repositório: python -m defesa.gerar_pdfs
 As falas vêm de docs/etapa12_apresentacao_400s.md; os recortes numerados
-vêm dos arquivos desta revisão. Não atribui nomes nem declara ensaio realizado.
+vêm dos arquivos desta revisão. Identifica os apresentadores designados,
+sem declarar ensaio realizado.
 """
 
 from __future__ import annotations
@@ -28,6 +29,7 @@ from reportlab.platypus import (
 RAIZ = Path(__file__).resolve().parents[1]
 SAIDA = RAIZ / "output" / "pdf"
 ROTEIRO = RAIZ / "docs" / "etapa12_apresentacao_400s.md"
+APRESENTADORES = {"AMARELO": "Caio Rocha", "LARANJA": "Letícia Costa", "AZUL": "Guilherme Almeida"}
 LARGURA, ALTURA = A4
 FONTES = Path("C:/Windows/Fonts")
 VERA = Path(reportlab_file).parent / "fonts"
@@ -305,13 +307,13 @@ def pagina(canvas, documento, tema):
         canvas.setFont("Calibri-Bold", 25)
         canvas.drawString(44, ALTURA - 91, tema["titulo"])
         canvas.setFont("Calibri", 12)
-        canvas.drawString(44, ALTURA - 115, f"{tema['papel']}  |  {tema['periodo']}  |  400 segundos")
+        canvas.drawString(44, ALTURA - 115, f"{APRESENTADORES[tema['cor']]}  |  {tema['periodo']}  |  400 segundos")
     else:
         canvas.setFillColor(cor)
         canvas.rect(0, ALTURA - 34, LARGURA, 34, fill=1, stroke=0)
         canvas.setFillColor(colors.HexColor(tema["escuro"]) if tema["cor"] == "AMARELO" else colors.white)
         canvas.setFont("Calibri-Bold", 10)
-        canvas.drawString(44, ALTURA - 22, f"DEFESA / {tema['cor']}  |  {tema['titulo']}")
+        canvas.drawString(44, ALTURA - 22, f"DEFESA / {tema['cor']}  |  {APRESENTADORES[tema['cor']]}")
     canvas.setStrokeColor(colors.HexColor("#D8DFE8"))
     canvas.line(44, 37, LARGURA - 44, 37)
     canvas.setFillColor(colors.HexColor("#526171"))
@@ -332,7 +334,7 @@ def gerar(tema):
                             author="Equipe do editor de texto; material preparado com Codex")
     historia = [Spacer(1, 102),
                 Paragraph("UM BLOCO, UMA FUNÇÃO NA HISTÓRIA", sty["badge"]),
-                Paragraph("O que esta pessoa precisa entregar", sty["h1"]),
+                Paragraph(f"{APRESENTADORES[tema['cor']]}: o que apresentar", sty["h1"]),
                 Paragraph(html.escape(tema["entrega"]), sty["body"]),
                 Paragraph("Arquivos a abrir, nesta ordem", sty["h2"]),
                 tabela_arquivos(tema, sty),
@@ -345,7 +347,8 @@ def gerar(tema):
         Spacer(1, 8), HRFlowable(width="100%", thickness=1, color=cor),
         Spacer(1, 8),
         Paragraph("Preparação: gerar os dois documentos fictícios e deixar o console aberto antes do relógio. "
-                  "Os nomes serão atribuídos depois. O professor autorizou, segundo o coordenador, "
+                  "A atribuição por afinidade está documentada em docs/etapa12_atribuicao_cores.md. "
+                  "O professor autorizou, segundo o coordenador, "
                   "20 minutos de exposição por três pessoas; as perguntas vêm depois. "
                   "O tempo de leitura e de troca de telas ainda precisa ser ensaiado.", sty["small"]),
         PageBreak(),

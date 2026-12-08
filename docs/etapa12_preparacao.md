@@ -14,13 +14,13 @@ Esta página registra a preparação feita sobre o código e relatório publicad
 | Autoria | `CONTRIBUICOES.md` e `git log --format="%h %an %s"` | Guilherme, Letícia e Larissa têm commits técnicos. Caio tem direção e merges, mas ainda não há commit técnico pessoal comprovado |
 | Revisão de entrega | [PRs #11 a #14](https://github.com/caioarthur08-pre51/Editor-de-Texto-com-Desfazer-Refazer-/pull/14) | Código, relatório e preparação publicados na `main` em `dd1b25d`; revalidar após eventual commit pessoal e atualização do relatório |
 | Composição | PDF §2 versus equipe real | PDF atribui cinco pessoas ao Grupo 2; o coordenador informou que o professor já autorizou quatro fora do PDF. Para quatro, o §2 exige uma complementar; o histórico de versões satisfaz essa exigência, e localizar/substituir foi entregue adicionalmente |
-| Ensaio e presença | PDF §9 e confirmação informada pelo coordenador | O coordenador informou autorização do professor para três pessoas e 20 minutos de apresentação antes das perguntas. As pessoas ainda não têm nomes atribuídos; registrar um simulado real |
+| Ensaio e presença | PDF §9 e confirmação informada pelo coordenador | O coordenador informou autorização do professor para três pessoas e 20 minutos de apresentação antes das perguntas. Os nomes foram atribuídos por afinidade; registrar um simulado real |
 
 O PDF determina cerca de 20 minutos: 5 de demonstração, 7 de apresentação técnica e 8 de arguição individual. O horário da defesa ainda não consta nas fontes disponíveis. A entrega final está indicada para 09/12/2026 às 23:59.
 
 O [roteiro 5 + 7 + 8](etapa12_roteiro_20min.md) preserva a distribuição descrita no PDF para consulta. Seus 400 segundos por pessoa eram uma média que incluía a arguição; não correspondem ao formato confirmado depois pelo coordenador.
 
-O coordenador confirmou autorização do professor para **400 segundos de apresentação preparada para cada uma das três pessoas**, sem incluir perguntas. O [roteiro por cores](etapa12_apresentacao_400s.md) e os três PDFs em `output/pdf/` trazem falas, ações, arquivos e linhas em sequência, somando 20 minutos de exposição antes da arguição. Os blocos são amarelo, laranja e azul; os nomes serão atribuídos pelo coordenador depois. A duração das perguntas continua sob definição do professor.
+O coordenador confirmou autorização do professor para **400 segundos de apresentação preparada para cada uma das três pessoas**, sem incluir perguntas. O [roteiro por cores](etapa12_apresentacao_400s.md) e os três PDFs em `output/pdf/` trazem falas, ações, arquivos e linhas em sequência, somando 20 minutos de exposição antes da arguição. A [rubrica de afinidade](etapa12_atribuicao_cores.md) atribui **amarelo a Caio Rocha, laranja a Letícia Costa e azul a Guilherme Almeida**. A duração das perguntas continua sob definição do professor.
 
 Há também três cadernos `Defesa oral com embasamento aprofundado - [Cor].pdf` em `output/pdf/`. Eles mantêm exatamente os cinco intervalos de 80 segundos por cor e as operações do roteiro, mas explicam nas falas os fundamentos de Python, invariantes, custos e limitações pertinentes. Cada intervalo traz uma estimativa de leitura a 80 palavras por minuto e o restante previsto para tela e pausas. O mapa de código acrescenta material de estudo e arguição; não é uma segunda fala dentro dos 400 segundos. O tempo efetivo continua dependente do ensaio humano.
 
@@ -47,8 +47,8 @@ O professor escolhe as perguntas e sua duração. Cada participante deve explica
 
 | Integrante | Pergunta sorteada | Módulo mostrado | Resposta e teste observados | Tempo | Ajuste de estudo |
 |---|---|---|---|---|---|
-| Amarelo — nome a definir | A preencher após participação real | | | | |
-| Laranja — nome a definir | A preencher após participação real | | | | |
-| Azul — nome a definir | A preencher após participação real | | | | |
+| Amarelo — Caio Rocha | A preencher após participação real | | | | |
+| Laranja — Letícia Costa | A preencher após participação real | | | | |
+| Azul — Guilherme Almeida | A preencher após participação real | | | | |
 
 Quando houver commit final, aceite da revisão e ao menos um simulado real, atualizar os PDFs e produzir o prompt final com o SHA de entrega, evidências observadas e ajustes de tempo. Não declarar presença, resposta ou domínio de quem ainda não participou.

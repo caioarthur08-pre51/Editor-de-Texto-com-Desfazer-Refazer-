@@ -19,7 +19,7 @@ from reportlab.platypus import (
 )
 
 from defesa.gerar_pdfs import (
-    CONFIG, RAIZ, SAIDA, estilos, falas_da_cor, limpo, marcado,
+    APRESENTADORES, CONFIG, RAIZ, SAIDA, estilos, falas_da_cor, limpo, marcado,
     tabela_arquivos, tabela_codigo,
 )
 
@@ -119,13 +119,13 @@ def pagina(canvas, doc, tema):
         canvas.setFont("Calibri-Bold", 21)
         canvas.drawString(44, altura - 83, "Embasamento aprofundado")
         canvas.setFont("Calibri", 11)
-        canvas.drawString(44, altura - 109, f"{tema['papel']}  |  {tema['periodo']}  |  400 segundos")
+        canvas.drawString(44, altura - 109, f"{APRESENTADORES[tema['cor']]}  |  {tema['periodo']}  |  400 segundos")
     else:
         canvas.setFillColor(cor)
         canvas.rect(0, altura - 34, largura, 34, fill=1, stroke=0)
         canvas.setFillColor(colors.HexColor(tema["escuro"]) if tema["cor"] == "AMARELO" else colors.white)
         canvas.setFont("Calibri-Bold", 10)
-        canvas.drawString(44, altura - 22, f"DEFESA APROFUNDADA / {tema['cor']}")
+        canvas.drawString(44, altura - 22, f"DEFESA APROFUNDADA / {tema['cor']}  |  {APRESENTADORES[tema['cor']]}")
     canvas.setStrokeColor(colors.HexColor("#D8DFE8"))
     canvas.line(44, 37, largura - 44, 37)
     canvas.setFillColor(colors.HexColor("#526171"))
@@ -158,7 +158,7 @@ def gerar(tema_original):
                             author="Equipe do editor de texto; preparado com apoio do Codex")
     historia = [Spacer(1, 116),
                 Paragraph(f"DEFESA ORAL COM EMBASAMENTO APROFUNDADO - {cor_nome}", sty["badge"]),
-                Paragraph("Mesmo percurso, explicação técnica essencial", sty["h1"]),
+                Paragraph(f"{APRESENTADORES[cor_nome]}: explicação técnica essencial", sty["h1"]),
                 Paragraph("Este caderno usa os mesmos cinco intervalos, ações, arquivos e recortes da defesa por cor. "
                           "A fala foi reescrita para explicar por que o código em Python produz cada resultado. "
                           "O mapa posterior é material de estudo: seus detalhes não acrescentam minutos à exposição.", sty["body"]),
