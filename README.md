@@ -80,8 +80,9 @@ O gerador reproduz a diagramação da Etapa 10 com a fonte **Carlito** (métrica
 - `docs/etapa8_integracao.md` e `docs/etapa9_auditoria.md`: execução reproduzível e checklist atualizado dos 15 requisitos.
 - `docs/etapa11_revisao_cruzada.md`: revisão cruzada da entrega (comandos, páginas do PDF conferidas e pendências com responsável).
 - `docs/etapa12_preparacao.md`: evidências e ensaio candidato da defesa; o prompt e o roteiro finais dependem da versão efetivamente entregue e do simulado real.
-- `docs/etapa12_roteiro_20min.md`: roteiro de ensaio para **20 minutos do grupo**, com três apresentadores provisórios, ordem de arquivos e linhas selecionadas; a presença de três requer confirmação do professor, pois o PDF pede todos os integrantes.
-- `docs/etapa12_apresentacao_400s.md`: alternativa solicitada pelo coordenador, com **400 segundos de apresentação preparada por pessoa** para três apresentadores provisórios, falas e linhas na ordem de exibição. Como as perguntas viriam depois dos 20 minutos de exposição, seu uso exige confirmação do professor sobre o formato e a participação de três pessoas.
+- `docs/etapa12_roteiro_20min.md`: distribuição 5 + 7 + 8 descrita no PDF, preservada para consulta.
+- `docs/etapa12_apresentacao_400s.md`: exposição confirmada pelo coordenador com o professor, em três blocos de **400 segundos preparados**, identificados por amarelo, laranja e azul, seguidos de perguntas sem duração definida.
+- `output/pdf/defesa_amarela.pdf`, `defesa_laranja.pdf` e `defesa_azul.pdf`: cadernos temáticos com falas, ordem de arquivos, recortes numerados do código e motivo, propósito e resultado de cada trecho. Regenerar com `python -m defesa.gerar_pdfs` após alterar o código ou o roteiro.
 - `GUIA_REPERTORIO.md`: tópicos e perguntas para cada integrante estudar o código real; não é o roteiro da defesa.
 - `relatorio/`: relatório técnico baseado nas medições efetivas.
 
