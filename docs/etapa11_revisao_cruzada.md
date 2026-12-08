@@ -67,3 +67,9 @@ Todas as 11, contra o código, os CSVs e o enunciado:
 - **Versão final identificada:** ⚠️ depende da pendência 2.
 
 **Aceite técnico: concedido para o código e o relatório revisados.** **O aceite de entrega fica condicionado às pendências 1, 2 e 3.** Após registrar contribuição pessoal de Caio, atualizar a divisão efetiva no relatório e repetir somente as validações impactadas; rodar a suíte na branch de entrega. Somente depois desse aceite Caio, responsável pela Etapa 12, prepara o prompt e o roteiro da defesa com base na versão final.
+
+## Atualização da publicação — 08/12/2026
+
+Os [PRs #11](https://github.com/caioarthur08-pre51/Editor-de-Texto-com-Desfazer-Refazer-/pull/11) e [#12](https://github.com/caioarthur08-pre51/Editor-de-Texto-com-Desfazer-Refazer-/pull/12) integraram a normalização Unicode e a preparação documentada da defesa. O [PR #13](https://github.com/caioarthur08-pre51/Editor-de-Texto-com-Desfazer-Refazer-/pull/13) publicou o projeto na `main` em `b440ed6`. A suíte nessa revisão executou **142 testes, todos aprovados**, no Python 3.12.13. O PDF e o DOCX permanecem com 11 páginas; os CSVs oficiais continuam com 45/12/6/6 medições.
+
+O coordenador informou que o professor já autorizou a equipe de quatro integrantes fora do PDF. Para um grupo de quatro, o §2 exige uma complementar; o histórico de versões cumpre essa exigência independentemente da classificação da substituição com contagem. A pendência de branch da tabela histórica acima foi resolvida. A busca em todos os ramos ainda encontrou somente `80601dd` como commit de Caio sem merge; ele criou apenas um README de duas linhas. A contribuição técnica pessoal continua sem evidência. Além disso, a previsão de três participantes na defesa conflita com o §9 do PDF, que exige todos presentes e uma resposta por integrante; falta confirmação da exceção e um simulado real. O prompt e o roteiro finais continuam condicionados a esses dados e à revisão entregue.
