@@ -19,8 +19,8 @@ from reportlab.platypus import (
 )
 
 from defesa.gerar_pdfs import (
-    APRESENTADORES, CONFIG, RAIZ, SAIDA, estilos, falas_da_cor, limpo, marcado,
-    tabela_arquivos, tabela_codigo,
+    CONFIG, RAIZ, SAIDA, estilos, falas_da_cor, limpo, marcado,
+    sequencia_pratica, tabela_arquivos, tabela_codigo,
 )
 
 
@@ -31,22 +31,22 @@ FALAS = {
     "AMARELO": [
         "Em Python, o bloco `if __name__ == '__main__'` inicia o menu só quando executamos `main.py`; importar o módulo para testes não abre a interface. Selecionamos o primeiro documento e mostramos a seta do cursor. Essa separação deixa o console responsável pela entrada e os módulos de domínio pelas regras. O resultado visível é o texto carregado, pronto para ser alterado sem confundir interface com armazenamento.",
         "Cada `Documento` mantém metadados e instâncias próprias de lista, pilhas e fila. `field(default_factory=...)` cria uma estrutura nova por objeto, evitando históricos compartilhados. `Catalogo.criar` checa título, autor e capacidade antes de mudar o vetor; se uma pré-condição falha, lança exceção sem inserir registro. O ID só avança após sucesso. Assim, selecionar outro documento troca também o estado de edição.",
-        "Na lista dupla, os campos de um nó guardam referências para os vizinhos. Python administra memória, mas não corrige ligações lógicas: o programa precisa atualizar `anterior` e `proximo` dos dois lados. A inserção separa vazio, começo, fim e meio para preservar o invariante. O cursor recebe o nó novo. Encontrar uma posição arbitrária pode custar O(n), mesmo que religar os vizinhos seja constante.",
+        "Ao inserir a linha de ensaio, Python cria um nó com referências aos vizinhos. A linguagem administra memória, mas não corrige ligações lógicas: a implementação atualiza `anterior` e `proximo` dos dois lados. Casos de vazio, começo, fim e meio preservam o invariante. A seta passa ao nó novo; localizar uma posição distante ainda pode custar O(n).",
         "Subir e descer seguem a referência já presente no cursor e alteram o índice em uma unidade. Isso é O(1) por passo, diferentemente de procurar uma linha pelo número. Antes de acessar `anterior` ou `proximo`, a função verifica se existe vizinho; `PrecondicaoErro` impede usar `None` como nó. A seta na interface confirma que referência e índice continuam sincronizados.",
-        "`Editor._inserir` delega a mudança à lista e devolve uma `Acao` com posição e estados do cursor. `_registrar` empilha esse delta em undo e limpa redo, porque a linha do tempo mudou. Também reconta palavras e avança a revisão, invalidando índices textuais em cache; por isso a edição completa não custa apenas O(1). Desfazer usa o delta para remover a linha de ensaio.",
+        "`Editor._inserir` devolveu uma `Acao` com posição e estados do cursor. `_registrar` empilhou o delta em undo e limpou redo, porque a linha do tempo mudou. Também recontou palavras e avançou a revisão, invalidando índices em cache; a edição completa não custa só O(1). Agora, desfazer usa esse delta para remover a linha de ensaio e restaurar as três originais.",
     ],
     "LARANJA": [
-        "Uma fila encadeada guarda referências para início e fim. Enfileirar altera o fim; desenfileirar remove o início, ambos em O(1). Essa política FIFO faz a macro executar comandos na ordem cadastrada. Preparamos `inserir` e depois `alterar`: o segundo comando encontra a linha criada pelo primeiro. A saída contém a linha revisada, mostrando que a ordem é parte do resultado, não apenas detalhe da interface.",
+        "A fila encadeada guarda início e fim. Enfileirar muda o fim; desenfileirar remove o início, ambos em O(1). FIFO executa `inserir` antes de `alterar`, permitindo que a segunda ação encontre a linha criada pela primeira. A saída mostra a linha revisada. `executar_macro` aplica os dois comandos na ordem preparada no menu.",
         "`executar_macro` consome a fila, guarda cada `Acao` num `Lote` e registra o lote só depois de todos os comandos terminarem. Se surgir `PrecondicaoErro`, o tratamento limpa pendentes, inverte as ações já feitas e restaura o cursor. A reversão precisa seguir a ordem contrária para respeitar dependências, como alterar a linha recém-inserida. Um undo reverte o lote inteiro.",
         "A pilha encadeada guarda topo e tamanho. Empilhar cria um nó que aponta para o topo antigo; desempilhar avança essa referência. Ambas são O(1). Undo contém ações aplicadas, e redo contém ações revertidas. Ao desfazer, o editor move uma ação para redo; refazer move de volta. Nova edição limpa redo, pois aquele futuro deixou de corresponder ao texto atual.",
         "`localizar` percorre tokens, não uma subcadeia arbitrária. Na troca, o editor compara palavras normalizadas e conserva pontuação e espaços entre elas. `substituir_todas` soma as ocorrências de cada linha alterada e registra tudo num único `Lote`. A busca encontra duas ocorrências de `casa`; um undo recupera ambas. O custo cresce com o texto percorrido, mesmo que o histórico receba só uma ação.",
-        "Undo existe enquanto a sessão guarda pilhas em memória. `salvar_versao` grava texto numerado e metadados JSON, incrementa o número e salva o catálogo. `ler_versao` exige os dois arquivos; restaurar aplica o snapshot como lote reversível. Na demonstração, lemos a versão um sem restaurá-la. O histórico persiste entre execuções, embora gravar vários arquivos não constitua uma transação atômica em disco.",
+        "Undo existe enquanto a sessão guarda pilhas em memória. `salvar_versao` grava texto numerado e metadados JSON; `ler_versao` exige ambos. A versão um foi consultada sem restauração. Agora `salvar` atualiza `catalogo.json` e `documento_1.txt`; `Get-Content` mostra o mesmo texto fora do editor. O histórico persiste entre execuções, embora gravar vários arquivos não forme uma transação atômica em disco.",
     ],
     "AZUL": [
-        "Tokenizar é transformar caracteres em unidades reconhecidas igualmente por todas as análises. `trechos_palavras` percorre a string Python por índices, aceita letras, marcas combinantes e hífen interno, e devolve posições no texto original. `normalizar_palavra` aplica `casefold` e NFC: ignora caixa, mas preserva acentos. Assim `Casa` equivale a `casa`, enquanto `arvore` difere de `árvore`. A substituição usa as posições originais, preservando pontuação.",
+        "A opção de estatísticas mostra o efeito da tokenização no documento. `trechos_palavras` percorre a string Python por índices, aceita letras, marcas combinantes e hífen interno, e conserva posições originais. `normalizar_palavra` aplica `casefold` e NFC: ignora caixa, mas preserva acentos. Assim `Casa` equivale a `casa`, enquanto `arvore` difere de `árvore`. Frequência, busca e Jaccard usam essa regra comum.",
         "Bag-of-words guarda em `TabelaHash` a frequência de cada token. O vocabulário usa `Conjunto` sobre a própria hash para eliminar repetição. União e interseção formam conjuntos novos; Jaccard divide seus tamanhos. Nos exemplos, dez palavras pertencem aos dois documentos e vinte e uma aparecem em pelo menos um: 0,4762. Frequência e similaridade respondem perguntas diferentes. Para dois vocabulários vazios, o código define similaridade um, evitando divisão por zero.",
-        "Cada linha gera termos distintos; o grafo liga cada par que aparece nela. BFS usa fila e percorre em camadas; DFS usa pilha e aprofunda caminhos, ambos a partir de `árvore`. Para sugestões, a BST entrega prefixos em ordem; a hash varre as chaves. `documento.revisao` invalida os índices depois de editar. Mostramos percursos e sugestão sem modificar o texto.",
-        "Os CSVs registram tempos medidos, não limites garantidos. Com cinquenta mil entradas aleatórias, Insertion demorou cerca de 486 segundos; Quick, 0,620 segundo. A diferença é coerente com O(n²) contra O(n log n) médio, mas depende da implementação e da máquina. Na BST simples, cinco mil inserções ordenadas geraram altura cinco mil; aleatórias, altura trinta. Como buscar custa O(h), a ordem de inserção pode anular a vantagem da árvore.",
+        "Cada linha liga pares de palavras distintas no grafo. BFS usa fila em camadas; DFS usa pilha em profundidade, ambos partindo de `árvore`. Para sugestões, a BST entrega prefixos em ordem; a hash varre chaves. A revisão do documento invalida índices após edição. Mostramos percursos e correção sem modificar o texto.",
+        "A opção 24 executa cinco ordenações sobre o cadastro pequeno. Os CSVs registram outra escala: com cinquenta mil entradas aleatórias, Insertion demorou cerca de 486 segundos; Quick, 0,620 segundo. Isso é coerente com O(n²) contra O(n log n) médio, sem garantir tempos futuros. Na BST simples, cinco mil inserções ordenadas geraram altura cinco mil; aleatórias, trinta. Como a busca custa O(h), a entrada pode anular a vantagem da árvore.",
         "Hash oferece O(1) esperado para busca exata e contagem, sujeito a colisões. Para prefixos em ordem, um índice ordenado é adequado; a BST simples pode degenerar, por isso recomendamos árvore balanceada em escala maior. O ranking usa Merge para frequência e ordem alfabética. AVL é recomendação, não implementação. O relatório liga medições à decisão. Terminamos a exposição; o professor define o tempo das perguntas.",
     ],
 }
@@ -119,13 +119,13 @@ def pagina(canvas, doc, tema):
         canvas.setFont("Calibri-Bold", 21)
         canvas.drawString(44, altura - 83, "Embasamento aprofundado")
         canvas.setFont("Calibri", 11)
-        canvas.drawString(44, altura - 109, f"{APRESENTADORES[tema['cor']]}  |  {tema['periodo']}  |  400 segundos")
+        canvas.drawString(44, altura - 109, f"{tema['papel']}  |  {tema['periodo']}  |  400 segundos")
     else:
         canvas.setFillColor(cor)
         canvas.rect(0, altura - 34, largura, 34, fill=1, stroke=0)
         canvas.setFillColor(colors.HexColor(tema["escuro"]) if tema["cor"] == "AMARELO" else colors.white)
         canvas.setFont("Calibri-Bold", 10)
-        canvas.drawString(44, altura - 22, f"DEFESA APROFUNDADA / {tema['cor']}  |  {APRESENTADORES[tema['cor']]}")
+        canvas.drawString(44, altura - 22, f"DEFESA APROFUNDADA / {tema['cor']}")
     canvas.setStrokeColor(colors.HexColor("#D8DFE8"))
     canvas.line(44, 37, largura - 44, 37)
     canvas.setFillColor(colors.HexColor("#526171"))
@@ -158,7 +158,7 @@ def gerar(tema_original):
                             author="Equipe do editor de texto; preparado com apoio do Codex")
     historia = [Spacer(1, 116),
                 Paragraph(f"DEFESA ORAL COM EMBASAMENTO APROFUNDADO - {cor_nome}", sty["badge"]),
-                Paragraph(f"{APRESENTADORES[cor_nome]}: explicação técnica essencial", sty["h1"]),
+                Paragraph("Mesmo percurso, explicação técnica essencial", sty["h1"]),
                 Paragraph("Este caderno usa os mesmos cinco intervalos, ações, arquivos e recortes da defesa por cor. "
                           "A fala foi reescrita para explicar por que o código em Python produz cada resultado. "
                           "O mapa posterior é material de estudo: seus detalhes não acrescentam minutos à exposição.", sty["body"]),
@@ -207,7 +207,8 @@ def gerar(tema_original):
             Paragraph("FALA TÉCNICA  " + marcado(fala), sty["body"]), Spacer(1, 6),
         ]))
 
-    historia += [Spacer(1, 12), HRFlowable(width="100%", thickness=1, color=cor),
+    historia += [PageBreak(), *sequencia_pratica(tema, sty), PageBreak(),
+                 Spacer(1, 12), HRFlowable(width="100%", thickness=1, color=cor),
                  Spacer(1, 8), KeepTogether([
                      Paragraph("Mapa de código para mostrar", sty["h1"]),
                      Paragraph("Mesmos recortes numerados da defesa original. Fundamento e leitura do código "
