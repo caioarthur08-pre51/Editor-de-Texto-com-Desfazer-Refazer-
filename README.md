@@ -76,9 +76,12 @@ O gerador reproduz a diagramação da Etapa 10 com a fonte **Carlito** (métrica
 - `testes/`: testes automatizados.
 - `PLANO_ETAPAS.md`: divisão **planejada** do trabalho e critérios de conclusão.
 - `MATRIZ_REQUISITOS.md`: correspondência dos 15 itens do PDF com funções, provas e decisões auditadas na Etapa 1.
-- `CONTRIBUICOES.md`: registro a preencher com mudanças e commits reais antes da entrega.
+- `CONTRIBUICOES.md`: registro de mudanças e commits reais, distinguindo integrantes, assistentes e merges.
 - `docs/etapa8_integracao.md` e `docs/etapa9_auditoria.md`: execução reproduzível e checklist atualizado dos 15 requisitos.
 - `docs/etapa11_revisao_cruzada.md`: revisão cruzada da entrega (comandos, páginas do PDF conferidas e pendências com responsável).
+- `docs/etapa12_preparacao.md`: evidências e ensaio candidato da defesa; o prompt e o roteiro finais dependem da versão efetivamente entregue e do simulado real.
+- `docs/etapa12_roteiro_20min.md`: roteiro de ensaio para **20 minutos do grupo**, com três apresentadores provisórios, ordem de arquivos e linhas selecionadas; a presença de três requer confirmação do professor, pois o PDF pede todos os integrantes.
+- `docs/etapa12_apresentacao_400s.md`: alternativa solicitada pelo coordenador, com **400 segundos de apresentação preparada por pessoa** para três apresentadores provisórios, falas e linhas na ordem de exibição. Como as perguntas viriam depois dos 20 minutos de exposição, seu uso exige confirmação do professor sobre o formato e a participação de três pessoas.
 - `GUIA_REPERTORIO.md`: tópicos e perguntas para cada integrante estudar o código real; não é o roteiro da defesa.
 - `relatorio/`: relatório técnico baseado nas medições efetivas.
 
