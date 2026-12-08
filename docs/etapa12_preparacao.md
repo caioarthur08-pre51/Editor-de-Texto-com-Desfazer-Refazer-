@@ -1,6 +1,6 @@
 # Etapa 12 — preparação verificável da defesa
 
-Esta página registra a preparação feita sobre o código `28dff29`, integrado em `codex/implementacao-inicial` pelo merge `0f9d993` e publicado na `main` pelo PR #13 (`b440ed6`) em 08/12/2026. Ela **ainda não é o prompt nem o roteiro final**: a Etapa 12 exige que ambos sejam baseados na revisão efetivamente entregue, com a contribuição individual comprovada. Quando a revisão mudar, conferir novamente todas as evidências abaixo.
+Esta página registra a preparação feita sobre o código e relatório publicados na `main` em `dd1b25d` em 08/12/2026. Os cadernos coloridos da defesa usam essa revisão; quando o código ou o relatório mudar, conferir novamente linhas, números e falas. O prompt final e o registro de ensaio dependem da versão entregue e da participação efetiva.
 
 ## Portão da versão final
 
@@ -12,23 +12,23 @@ Esta página registra a preparação feita sobre o código `28dff29`, integrado 
 | Benchmark | `benchmark/resultados/ordenacao.csv`, `busca.csv`, `prefixo.csv`, `bst_desbalanceamento.csv` e dois PNGs | Respectivamente 45, 12, 6 e 6 linhas de dados; números conferidos na Etapa 11 |
 | Relatório | `relatorio/relatorio_tecnico.docx` e `.pdf` | 11 páginas; seção de NFC e 142 testes atualizada; rever após alterações pessoais |
 | Autoria | `CONTRIBUICOES.md` e `git log --format="%h %an %s"` | Guilherme, Letícia e Larissa têm commits técnicos. Caio tem direção e merges, mas ainda não há commit técnico pessoal comprovado |
-| Revisão de entrega | [PR #11](https://github.com/caioarthur08-pre51/Editor-de-Texto-com-Desfazer-Refazer-/pull/11), [PR #12](https://github.com/caioarthur08-pre51/Editor-de-Texto-com-Desfazer-Refazer-/pull/12) e [PR #13](https://github.com/caioarthur08-pre51/Editor-de-Texto-com-Desfazer-Refazer-/pull/13) | Código e preparação publicados na `main` em `b440ed6`; revalidar após eventual commit pessoal e atualização do relatório |
+| Revisão de entrega | [PRs #11 a #14](https://github.com/caioarthur08-pre51/Editor-de-Texto-com-Desfazer-Refazer-/pull/14) | Código, relatório e preparação publicados na `main` em `dd1b25d`; revalidar após eventual commit pessoal e atualização do relatório |
 | Composição | PDF §2 versus equipe real | PDF atribui cinco pessoas ao Grupo 2; o coordenador informou que o professor já autorizou quatro fora do PDF. Para quatro, o §2 exige uma complementar; o histórico de versões satisfaz essa exigência, e localizar/substituir foi entregue adicionalmente |
-| Ensaio e presença | PDF §9 e página da Etapa 12 no Notion | O coordenador prevê só três pessoas na defesa, ainda sem nomes definidos; o PDF pede todos os integrantes presentes e ao menos uma resposta individual de cada. Confirmar exceção com o professor e registrar um simulado real |
+| Ensaio e presença | PDF §9 e confirmação informada pelo coordenador | O coordenador informou autorização do professor para três pessoas e 20 minutos de apresentação antes das perguntas. As pessoas ainda não têm nomes atribuídos; registrar um simulado real |
 
 O PDF determina cerca de 20 minutos: 5 de demonstração, 7 de apresentação técnica e 8 de arguição individual. O horário da defesa ainda não consta nas fontes disponíveis. A entrega final está indicada para 09/12/2026 às 23:59.
 
-O [roteiro de ensaio de 20 minutos](etapa12_roteiro_20min.md) distribui a apresentação em início, meio e fim, com três lugares provisórios e linhas concretas do código. São **20 minutos do grupo**, não por integrante. Os 400 segundos por pessoa são uma média que inclui a arguição: 100 segundos de demonstração, 140 de explicação técnica e até 160 de perguntas se o professor distribuir o tempo igualmente. O percurso funcional do roteiro passou no console; os tempos de fala ainda não foram medidos. A presença de apenas três depende de exceção expressa à regra de todos presentes do §9.
+O [roteiro 5 + 7 + 8](etapa12_roteiro_20min.md) preserva a distribuição descrita no PDF para consulta. Seus 400 segundos por pessoa eram uma média que incluía a arguição; não correspondem ao formato confirmado depois pelo coordenador.
 
-O coordenador esclareceu depois que deseja **400 segundos de apresentação preparada para cada um dos três**, sem incluir perguntas. O [roteiro alternativo de 400 segundos](etapa12_apresentacao_400s.md) traz falas, ações, arquivos e linhas em sequência, somando 20 minutos de exposição antes da arguição. Ele depende de autorização do professor porque o §9 coloca as perguntas dentro dos cerca de 20 minutos totais; a duração ainda não definida das perguntas não resolve essa divergência. Os nomes dos três participantes serão atribuídos depois de o coordenador avaliar cada parte.
+O coordenador confirmou autorização do professor para **400 segundos de apresentação preparada para cada uma das três pessoas**, sem incluir perguntas. O [roteiro por cores](etapa12_apresentacao_400s.md) e os três PDFs em `output/pdf/` trazem falas, ações, arquivos e linhas em sequência, somando 20 minutos de exposição antes da arguição. Os blocos são amarelo, laranja e azul; os nomes serão atribuídos pelo coordenador depois. A duração das perguntas continua sob definição do professor.
 
 ## Percurso funcional verificado
 
-O [roteiro linear](etapa12_roteiro_20min.md) é o único caminho recomendado para os 5 minutos de demonstração e os 7 minutos técnicos. Ele usa dois documentos fictícios de `exemplos/preparar.py`. Executei a mesma sequência no console em pasta temporária: macro de duas operações, desfazer, duas ocorrências localizadas e substituídas, versão lida, Jaccard **10/21 = 0,4762**, BFS e autocompletar. Nenhuma operação falhou. O tempo de digitação e fala ainda não foi medido com pessoas; os blocos são metas de ensaio, não resultados observados.
+O [roteiro por cores](etapa12_apresentacao_400s.md) é o caminho recomendado para os 20 minutos preparados. Ele usa dois documentos fictícios de `exemplos/preparar.py`. Executei a sequência funcional no console em pasta temporária: macro de duas operações, desfazer, duas ocorrências localizadas e substituídas, versão lida, Jaccard **10/21 = 0,4762**, BFS e autocompletar. Nenhuma operação falhou. O tempo de digitação e fala ainda não foi medido com pessoas; os blocos são metas de ensaio, não resultados observados.
 
 ## Arguição individual: ensaiar sem atribuir perguntas fixas
 
-O professor sorteia quem responde; cada pessoa precisa explicar **todo** o código. Usar `GUIA_REPERTORIO.md` para percorrer os módulos e as perguntas. Em um simulado de 8 minutos com três participantes autorizados, sortear ao menos uma pergunta por pessoa e mirar até 2 minutos e 40 segundos por resposta, incluindo localização no código e teste curto. Se os quatro participarem conforme o PDF, dividir o ensaio em aproximadamente 2 minutos por pessoa.
+O professor escolhe as perguntas e sua duração. Cada participante deve explicar **todo** o código, inclusive os trechos dos outros blocos. Usar `GUIA_REPERTORIO.md` para percorrer os módulos e as perguntas; no simulado, distribuir perguntas entre as três pessoas, localizar o código e executar um teste curto quando for útil.
 
 | Pergunta possível do PDF ou do código | Onde demonstrar | Essencial na resposta |
 |---|---|---|
@@ -45,9 +45,8 @@ O professor sorteia quem responde; cada pessoa precisa explicar **todo** o códi
 
 | Integrante | Pergunta sorteada | Módulo mostrado | Resposta e teste observados | Tempo | Ajuste de estudo |
 |---|---|---|---|---|---|
-| Caio Rocha | A preencher após participação real | | | | |
-| Guilherme Almeida | A preencher após participação real | | | | |
-| Letícia Costa | A preencher após participação real | | | | |
-| Larissa Costa | A preencher após participação real | | | | |
+| Amarelo — nome a definir | A preencher após participação real | | | | |
+| Laranja — nome a definir | A preencher após participação real | | | | |
+| Azul — nome a definir | A preencher após participação real | | | | |
 
-Quando houver commit final, aceite da revisão e ao menos um simulado real, substituir esta preparação por um prompt e um roteiro finais com o SHA de entrega, evidências observadas e ajustes de tempo. Não declarar presença, resposta ou domínio de quem ainda não participou.
+Quando houver commit final, aceite da revisão e ao menos um simulado real, atualizar os PDFs e produzir o prompt final com o SHA de entrega, evidências observadas e ajustes de tempo. Não declarar presença, resposta ou domínio de quem ainda não participou.

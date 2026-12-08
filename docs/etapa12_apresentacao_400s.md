@@ -1,12 +1,12 @@
 # Defesa oral — apresentação preparada de 400 segundos por pessoa
 
-**Estado deste roteiro:** proposta solicitada pelo coordenador, baseada na `main` em `b440ed6`. Os três lugares são provisórios; Caio atribuirá os nomes depois de avaliar o conteúdo. Cada bloco abaixo reserva **6 minutos e 40 segundos de fala, demonstração e troca de telas**. Os três blocos somam **20 minutos de apresentação preparada do grupo**. Perguntas do professor vêm depois e não entram nos 400 segundos de ninguém. Ninguém ensaiou este texto em voz alta ainda; os intervalos são metas para o primeiro ensaio.
+**Estado deste roteiro:** baseado no código publicado na `main` em `dd1b25d`. O coordenador confirmou que o professor autorizou três participantes e **20 minutos de apresentação preparada antes das perguntas**. Eles serão identificados somente pelas cores **amarelo, laranja e azul**; Caio atribuirá os nomes depois de avaliar o conteúdo. Cada bloco reserva **6 minutos e 40 segundos de fala, demonstração e troca de telas**. Os três blocos somam 20 minutos. Perguntas vêm depois e não entram nos 400 segundos. Ninguém ensaiou este texto em voz alta ainda; os intervalos são metas para o primeiro ensaio.
 
-**Condição de uso na defesa:** o §9 de `Trabalho Final - Estrutura de Dados.pdf` descreve cerca de 20 minutos **incluindo** 5 de demonstração, 7 de explicação técnica e 8 de arguição. Também pede a presença e uma resposta individual de todos os integrantes. O formato desta página ocupa os 20 minutos antes das perguntas e prevê três dos quatro integrantes. A duração efetiva das perguntas não foi definida; isso não confirma que a apresentação poderá exceder os 20 minutos do PDF. Confirmar com o professor tanto o tempo de exposição quanto a ausência do quarto integrante. Se não houver exceção, usar [o roteiro de 20 minutos conforme o PDF](etapa12_roteiro_20min.md), não esta divisão.
+**Registro da divergência:** o §9 de `Trabalho Final - Estrutura de Dados.pdf` descreve cerca de 20 minutos **incluindo** 5 de demonstração, 7 de explicação técnica e 8 de arguição e pede todos os integrantes presentes. A confirmação do professor foi informada pelo coordenador em 08/12/2026; a duração das perguntas continua sem definição. O [roteiro original 5 + 7 + 8](etapa12_roteiro_20min.md) permanece arquivado para consulta, mas este é o formato confirmado para preparar a exposição.
 
 ## Preparar a tela antes de começar
 
-1. Abrir o código da revisão realmente entregue; conferir o SHA e atualizar as linhas desta página se houver mudanças. Não chamar `b440ed6` de versão final caso haja merge posterior.
+1. Abrir o código da revisão realmente entregue; conferir o SHA e atualizar as linhas desta página se houver mudanças.
 2. Gerar os documentos fictícios em uma pasta nova e iniciar o console **antes do relógio**:
 
    ```powershell
@@ -24,14 +24,14 @@ As falas têm, respectivamente, cerca de **375, 357 e 365 palavras**. A 80 palav
 
 | Relógio do grupo | Pessoa | Sentido para quem assiste | Resultado visível ao final |
 |---|---|---|---|
-| 0:00–6:40 | Apresentador 1 | **Início:** problema, organização do documento, linha e cursor | Documento 1 aberto; linha editada e desfeita; conteúdo original restaurado |
-| 6:40–13:20 | Apresentador 2 | **Meio:** macro, undo/redo, busca/substituição e versão salva | Macro e substituição revertidas; versão 1 consultada; conteúdo original preservado |
-| 13:20–20:00 | Apresentador 3 | **Fim:** texto analisado, estruturas, benchmarks e decisão técnica | Jaccard, grafo, sugestões, CSVs e conclusão exibidos |
+| 0:00–6:40 | Amarelo | **Início:** problema, organização do documento, linha e cursor | Documento 1 aberto; linha editada e desfeita; conteúdo original restaurado |
+| 6:40–13:20 | Laranja | **Meio:** macro, undo/redo, busca/substituição e versão salva | Macro e substituição revertidas; versão 1 consultada; conteúdo original preservado |
+| 13:20–20:00 | Azul | **Fim:** texto analisado, estruturas, benchmarks e decisão técnica | Jaccard, grafo, sugestões, CSVs e conclusão exibidos |
 | Depois de 20:00 | Professor e integrantes autorizados | Perguntas individuais, em tempo definido pelo professor | Cada resposta sustentada no código e nos testes |
 
 As cinco janelas de **1 minuto e 20 segundos** em cada bloco servem como marcas de ensaio. O texto entre aspas é o que a pessoa pode falar. A ação entre parênteses é executada no mesmo intervalo; ela não deve ser lida em voz alta. Cada apresentador faz uma passagem curta para o próximo, sem reiniciar a explicação.
 
-## Apresentador 1 — do documento à edição de uma linha (0:00–6:40)
+## Amarelo — do documento à edição de uma linha (0:00–6:40)
 
 **Abrir os arquivos nesta ordem.** Em cada arquivo, selecionar apenas os trechos abaixo e apontar o elemento citado.
 
@@ -52,7 +52,7 @@ As cinco janelas de **1 minuto e 20 segundos** em cada bloco servem como marcas 
 
 **5:20–6:40 — ligar a estrutura ao undo e entregar o meio.** (Abrir `dominio/editor.py`, linhas 55–78. No console, opção `6`, inserir `Linha de ensaio.`, mostrar com `5`, desfazer com `14` e mostrar com `5`.) “Agora inserimos uma linha de ensaio e a desfazemos. Em `editor.py`, a inserção chama a lista e gera uma ação com posição, texto e cursor. `_registrar` coloca essa ação na pilha de undo, atualiza a contagem e limpa redo. A linha desaparece com um desfazer; o exemplo original permanece. Vimos a sequência inicial: entrada, cadastro, lista e ação reversível. A próxima pessoa mostrará o que acontece quando várias ações formam um lote.”
 
-## Apresentador 2 — da macro à recuperação persistente (6:40–13:20)
+## Laranja — da macro à recuperação persistente (6:40–13:20)
 
 **Abrir os arquivos nesta ordem.**
 
@@ -74,7 +74,7 @@ As cinco janelas de **1 minuto e 20 segundos** em cada bloco servem como marcas 
 
 **12:00–13:20 — fechar o meio e passar ao fim.** (Manter lado a lado as saídas de `5` e `27`; apontar no código as linhas 247–253 e 256–269.) “Concluímos três responsabilidades diferentes: a fila mantém a ordem dos comandos; as pilhas recuperam alterações; os arquivos de versão guardam estados entre execuções. Um erro na macro não deixa metade do lote aplicada. Duas substituições podem ser revertidas juntas. O conteúdo do primeiro documento está novamente igual ao exemplo inicial, e a versão salva foi apenas consultada. Com esse estado controlado, a próxima parte examina palavras, relações entre elas e medições de desempenho.”
 
-## Apresentador 3 — da palavra à decisão técnica (13:20–20:00)
+## Azul — da palavra à decisão técnica (13:20–20:00)
 
 **Abrir os arquivos nesta ordem.**
 
@@ -99,4 +99,4 @@ As cinco janelas de **1 minuto e 20 segundos** em cada bloco servem como marcas 
 
 ## Perguntas após a exposição
 
-O professor escolhe duração e destinatário das perguntas; **não reservar 160 segundos fixos dentro de cada bloco acima**. Cada integrante autorizado a participar deve saber abrir os módulos dos demais, explicar invariantes e executar um teste curto. O [guia de repertório](../GUIA_REPERTORIO.md) serve para o estudo individual. Para uma alteração ao vivo, identificar pré-condição e pós-condição, localizar o teste relacionado, editar o menor trecho possível, executar os testes e explicar o resultado. Registrar depois os nomes, SHA efetivamente defendido, tempos cronometrados, perguntas e alterações feitas. Sem ensaio e sem decisão do professor sobre o formato, esta página é **roteiro preparado**, não ata de defesa concluída.
+O professor escolhe duração e destinatário das perguntas; **não reservar 160 segundos fixos dentro de cada bloco acima**. Cada participante deve saber abrir os módulos dos demais, explicar invariantes e executar um teste curto. O [guia de repertório](../GUIA_REPERTORIO.md) serve para o estudo individual. Para uma alteração ao vivo, identificar pré-condição e pós-condição, localizar o teste relacionado, editar o menor trecho possível, executar os testes e explicar o resultado. Registrar depois os nomes, SHA efetivamente defendido, tempos cronometrados, perguntas e alterações feitas. Sem ensaio, esta página é **roteiro preparado**, não ata de defesa concluída.
