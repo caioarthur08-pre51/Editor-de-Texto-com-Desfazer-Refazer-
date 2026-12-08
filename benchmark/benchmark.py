@@ -192,7 +192,8 @@ def gerar_graficos(pasta):
     plt.close(fig)
 
 
-def executar(rapido=False, pasta=Path("benchmark/resultados")):
+def executar(rapido=False, pasta=None):
+    pasta = pasta_destino(rapido, pasta)
     pasta.mkdir(parents=True, exist_ok=True)
     tamanhos = (100, 500) if rapido else (1000, 10000, 50000)
     gravar_csv(pasta / "ordenacao.csv", ("tamanho", "cenario", "algoritmo", "tempo_ms"), medir_ordenacao(tamanhos))
@@ -203,9 +204,26 @@ def executar(rapido=False, pasta=Path("benchmark/resultados")):
     print(f"Resultados em {pasta.resolve()}")
 
 
+PASTA_OFICIAL = Path("benchmark/resultados")
+PASTA_RAPIDA = Path("benchmark/resultados_rapido")
+
+
+def pasta_destino(rapido, pasta=None):
+    """Pós: pasta onde gravar; o modo rápido nunca cai na pasta oficial por padrão.
+
+    Os CSVs/PNGs oficiais sustentam as tabelas do relatório; sobrescrevê-los
+    com 100/500 itens faria o PDF divergir dos arquivos entregues.
+    """
+    if pasta is not None:
+        return Path(pasta)
+    return PASTA_RAPIDA if rapido else PASTA_OFICIAL
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--rapido", action="store_true", help="verifica a execução com tamanhos reduzidos")
-    parser.add_argument("--pasta", type=Path, default=Path("benchmark/resultados"))
+    parser.add_argument("--rapido", action="store_true",
+                        help="verifica a execução com tamanhos reduzidos (grava em benchmark/resultados_rapido)")
+    parser.add_argument("--pasta", type=Path, default=None,
+                        help="pasta de saída; padrão: benchmark/resultados, ou resultados_rapido com --rapido")
     argumentos = parser.parse_args()
-    executar(argumentos.rapido, argumentos.pasta)
+    executar(argumentos.rapido, pasta_destino(argumentos.rapido, argumentos.pasta))

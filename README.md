@@ -50,7 +50,7 @@ python -m pip install -r requirements-benchmark.txt
 python -m benchmark.benchmark
 ```
 
-O modo completo mede os cinco algoritmos em **1.000, 10.000 e 50.000** registros sintéticos, com dados aleatórios, ordenados e inversos. Os algoritmos quadráticos para 50.000 registros podem demorar. O script também mede 200 consultas idênticas para busca sequencial, binária, BST e hash; busca por prefixo com BST e hash; e altura/tempo da BST após inserção ordenada ou aleatória. A semente de embaralhamento é `2026`. Resultados e gráficos são gravados em `benchmark/resultados/`. Para verificar rapidamente o script, use `python -m benchmark.benchmark --rapido`; esse modo **não substitui** as medições exigidas.
+O modo completo mede os cinco algoritmos em **1.000, 10.000 e 50.000** registros sintéticos, com dados aleatórios, ordenados e inversos. Os algoritmos quadráticos para 50.000 registros podem demorar. O script também mede 200 consultas idênticas para busca sequencial, binária, BST e hash; busca por prefixo com BST e hash; e altura/tempo da BST após inserção ordenada ou aleatória. A semente de embaralhamento é `2026`. Resultados e gráficos são gravados em `benchmark/resultados/`. Para verificar rapidamente o script, use `python -m benchmark.benchmark --rapido`; esse modo grava em `benchmark/resultados_rapido/` (fora do Git) e **não substitui** as medições exigidas nem altera os CSVs/PNGs usados no relatório.
 
 As medições são de tempo de parede (`perf_counter_ns`) neste computador e podem variar conforme hardware e carga. Cada consulta de busca recebe o mesmo conjunto de 100 chaves presentes e 100 ausentes. A busca binária recebe vetor previamente ordenado; a preparação das estruturas não entra no tempo de consulta. As tabelas registram milissegundos por lote e nanosegundos por busca na demonstração do desbalanceamento.
 
@@ -65,6 +65,8 @@ python -m relatorio.gerar_relatorio
 
 O gerador exige as 45 medições de ordenação, as comparações de busca/prefixo, a medição da BST e os dois gráficos. Ele falha se algum resultado estiver faltando, evitando relatório com números presumidos. O arquivo final será `relatorio/relatorio_tecnico.pdf`. Antes de entregar, atualizar a seção de tarefas com as contribuições reais comprovadas pelo histórico Git.
 
+O gerador reproduz a diagramação da Etapa 10 com a fonte **Carlito** (métrica do Calibri; no Linux, pacote `fonts-crosextra-carlito`). Sem Carlito ele usa Calibri, Arial ou Vera, e as quebras de linha mudam; confira se o PDF continua com 8 a 12 páginas. Para conferir sem sobrescrever o PDF entregue, use `python -m relatorio.gerar_relatorio --saida caminho/teste.pdf`. `relatorio/relatorio_tecnico.docx` é a versão editável em Word com o **mesmo texto**: toda mudança de conteúdo deve ser feita no gerador e no `.docx`, e o texto dos dois deve ser comparado antes de gerar o PDF final.
+
 ## Organização
 
 - `tads/`: implementações próprias de lista estática, listas simples/dupla, pilha, fila, BST, hash, Conjunto e grafo.
@@ -76,6 +78,7 @@ O gerador exige as 45 medições de ordenação, as comparações de busca/prefi
 - `MATRIZ_REQUISITOS.md`: correspondência dos 15 itens do PDF com funções, provas e decisões auditadas na Etapa 1.
 - `CONTRIBUICOES.md`: registro a preencher com mudanças e commits reais antes da entrega.
 - `docs/etapa8_integracao.md` e `docs/etapa9_auditoria.md`: execução reproduzível e checklist atualizado dos 15 requisitos.
+- `docs/etapa11_revisao_cruzada.md`: revisão cruzada da entrega (comandos, páginas do PDF conferidas e pendências com responsável).
 - `GUIA_REPERTORIO.md`: tópicos e perguntas para cada integrante estudar o código real; não é o roteiro da defesa.
 - `relatorio/`: relatório técnico baseado nas medições efetivas.
 
