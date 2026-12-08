@@ -1,20 +1,20 @@
 # Etapa 12 — preparação verificável da defesa
 
-Esta página registra a preparação feita sobre `28dff29` da branch `codex/normalizacao-unicode` em 08/12/2026. Ela **ainda não é o prompt nem o roteiro final**: a Etapa 12 exige que ambos sejam baseados no commit efetivamente entregue, com a revisão final e a contribuição individual comprovadas. Quando a revisão mudar, conferir novamente todas as evidências abaixo.
+Esta página registra a preparação feita sobre o código `28dff29`, integrado em `codex/implementacao-inicial` pelo merge `0f9d993` em 08/12/2026. Ela **ainda não é o prompt nem o roteiro final**: a Etapa 12 exige que ambos sejam baseados no commit efetivamente entregue, com a revisão final e a contribuição individual comprovadas. Quando a revisão mudar, conferir novamente todas as evidências abaixo.
 
 ## Portão da versão final
 
 | Verificação | Evidência observada | Situação |
 |---|---|---|
 | 15 itens do núcleo | `MATRIZ_REQUISITOS.md`, seção 1 do relatório e `testes/` mapeiam módulos, funções e testes; o console percorre opções 0–28 | Implementado; revalidar no commit entregue |
-| Complementares | `Editor.localizar/substituir_todas` conta ocorrências e desfaz o lote; `Persistencia.salvar_versao/listar_versoes/restaurar_versao` persiste versões | Duas implementadas; professor ainda precisa confirmar a interpretação da substituição |
+| Complementares | `Editor.localizar/substituir_todas` conta ocorrências e desfaz o lote; `Persistencia.salvar_versao/listar_versoes/restaurar_versao` persiste versões | Duas implementadas; o histórico de versões, por si, cobre a única complementar exigida para quatro integrantes no §2 do PDF |
 | Testes | `py -V:Astral/CPython3.12.13 -m unittest discover -s testes -q` | 142 aprovados, nenhum ignorado nesta revisão |
 | Benchmark | `benchmark/resultados/ordenacao.csv`, `busca.csv`, `prefixo.csv`, `bst_desbalanceamento.csv` e dois PNGs | Respectivamente 45, 12, 6 e 6 linhas de dados; números conferidos na Etapa 11 |
 | Relatório | `relatorio/relatorio_tecnico.docx` e `.pdf` | 11 páginas; seção de NFC e 142 testes atualizada; rever após alterações pessoais |
 | Autoria | `CONTRIBUICOES.md` e `git log --format="%h %an %s"` | Guilherme, Letícia e Larissa têm commits técnicos. Caio tem direção e merges, mas ainda não há commit técnico pessoal comprovado |
-| Revisão de entrega | [PR #11](https://github.com/caioarthur08-pre51/Editor-de-Texto-com-Desfazer-Refazer-/pull/11) e branches | PR do Codex em rascunho; `main` ainda em `80601dd`; definir branch de entrega |
-| Composição | PDF §2 versus equipe real | PDF atribui cinco pessoas ao Grupo 2; equipe informou quatro. A confirmação com o professor não foi registrada |
-| Ensaio | PDF §9 e página da Etapa 12 no Notion | Requer todos os quatro presentes e pelo menos um simulado; ainda não há resultado real registrado |
+| Revisão de entrega | [PR #11](https://github.com/caioarthur08-pre51/Editor-de-Texto-com-Desfazer-Refazer-/pull/11) e branches | Correção do Codex mesclada em `0f9d993`; `main` ainda em `80601dd`; preparar a branch de entrega |
+| Composição | PDF §2 versus equipe real | PDF atribui cinco pessoas ao Grupo 2; o coordenador informou que o professor já autorizou quatro fora do PDF. Para quatro, o §2 exige uma complementar; o histórico de versões satisfaz essa exigência, e localizar/substituir foi entregue adicionalmente |
+| Ensaio e presença | PDF §9 e página da Etapa 12 no Notion | O coordenador prevê só três pessoas na defesa, ainda sem nomes definidos; o PDF pede todos os integrantes presentes e ao menos uma resposta individual de cada. Confirmar exceção com o professor e registrar um simulado real |
 
 O PDF determina cerca de 20 minutos: 5 de demonstração, 7 de apresentação técnica e 8 de arguição individual. O horário da defesa ainda não consta nas fontes disponíveis. A entrega final está indicada para 09/12/2026 às 23:59.
 
