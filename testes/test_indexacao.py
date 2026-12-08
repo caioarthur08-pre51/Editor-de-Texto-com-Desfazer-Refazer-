@@ -245,6 +245,12 @@ class TestDicionario(unittest.TestCase):
             self.assertIn(palavra, por_bst)
         self.assertEqual(autocompletar(self.doc, "zzz"), ())
 
+    def test_acento_decomposto_no_dicionario_e_corretor(self):
+        self.editor.inserir_linha("ma\u0301quina")
+        self.assertEqual(autocompletar(self.doc, "ma\u0301q"), ("máquina",))
+        self.assertEqual(autocompletar_hash(self.doc, "ma\u0301q"), ("máquina",))
+        self.assertEqual(corrigir("ma\u0301quina", documento=self.doc), (True, ()))
+
     def test_cache_invalida_em_edicao_undo_e_redo(self):
         inicial, _ = construir_dicionario(self.doc)
         self.assertIs(construir_dicionario(self.doc)[0], inicial)  # sem mudança, reaproveita

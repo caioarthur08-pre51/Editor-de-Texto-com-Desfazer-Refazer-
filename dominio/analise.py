@@ -8,7 +8,7 @@ from tads.grafo import Grafo
 from tads.lista_estatica import ListaEstatica
 from tads.erros import PrecondicaoErro
 from algoritmos.ordenacao import mergesort
-from dominio.texto import palavras, chave_alfabetica
+from dominio.texto import palavras, chave_alfabetica, normalizar_palavra
 
 VOCABULARIO_BASE = (
     "algoritmo", "análise", "árvore", "arquivo", "autor", "busca", "casa",
@@ -106,13 +106,14 @@ def construir_dicionario(documento):
 def autocompletar(documento, prefixo, limite=10):
     """Pós: até ``limite`` palavras com o prefixo, em ordem alfabética (BST)."""
     arvore, _ = construir_dicionario(documento)
-    return tuple(palavra for palavra, _ in arvore.prefixo(prefixo.casefold(), limite))
+    return tuple(palavra for palavra, _ in arvore.prefixo(normalizar_palavra(prefixo), limite))
 
 
 def autocompletar_hash(documento, prefixo):
     """Varre todas as chaves: hash não oferece intervalo ordenado por prefixo."""
     _, hash_ = construir_dicionario(documento)
-    return tuple(palavra for palavra in hash_.chaves() if palavra.startswith(prefixo.casefold()))
+    prefixo = normalizar_palavra(prefixo)
+    return tuple(palavra for palavra in hash_.chaves() if palavra.startswith(prefixo))
 
 
 def _distancia(a, b):
@@ -138,7 +139,7 @@ def corrigir(palavra, limite=3, documento=None):
     """
     if limite < 1:
         raise PrecondicaoErro("Limite deve ser positivo")
-    termo = palavra.strip().casefold()
+    termo = normalizar_palavra(palavra.strip())
     if not termo:
         raise PrecondicaoErro("Palavra vazia")
     if documento is not None:

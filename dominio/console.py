@@ -9,7 +9,7 @@ from dominio.analise import (
     vocabulario, comparar, ranking, grafo_coocorrencia,
     autocompletar, autocompletar_hash, corrigir, construir_dicionario,
 )
-from dominio.texto import matriz_letras
+from dominio.texto import matriz_letras, normalizar_palavra
 
 
 MENU = """
@@ -141,7 +141,7 @@ def executar(pasta="dados"):
                 print(f"Jaccard: {indice:.4f}")
             elif opcao == 22:
                 grafo = grafo_coocorrencia(editor._documento())
-                origem = input("Palavra de origem: ").casefold()
+                origem = normalizar_palavra(input("Palavra de origem: ").strip())
                 print("BFS:", " → ".join(grafo.bfs(origem)))
                 print("DFS:", " → ".join(grafo.dfs(origem)))
             elif opcao == 23:

@@ -44,7 +44,7 @@ class TestConsoleIntegrado(unittest.TestCase):
                 "18", "casa",
                 "19", "casa", "lar",
                 "20",
-                "22", "lar",
+                "22", "a\u0301rvore",
                 "23", "ar", "arvore",
                 "24", "titulo",
                 "25", "Jardim de Palavras",
@@ -73,6 +73,8 @@ class TestConsoleIntegrado(unittest.TestCase):
             ):
                 self.assertIn(evidencia, primeira)
             self.assertNotIn("Operação não realizada:", primeira)
+            self.assertIn("BFS: árvore", primeira)
+            self.assertIn("DFS: árvore", primeira)
 
             segunda = executar_menu(pasta, ("2", "1", "5", "27", "1", "n", "18", "lar", "0"))
             self.assertIn("A lar azul.", segunda)
