@@ -22,6 +22,8 @@ O [roteiro 5 + 7 + 8](etapa12_roteiro_20min.md) preserva a distribuição descri
 
 O coordenador confirmou autorização do professor para **400 segundos de apresentação preparada para cada uma das três pessoas**, sem incluir perguntas. O [roteiro por cores](etapa12_apresentacao_400s.md) e os três PDFs em `output/pdf/` trazem falas, ações, arquivos e linhas em sequência, somando 20 minutos de exposição antes da arguição. Os blocos são amarelo, laranja e azul; os nomes serão atribuídos pelo coordenador depois. A duração das perguntas continua sob definição do professor.
 
+Há também três cadernos `Defesa oral com embasamento aprofundado - [Cor].pdf` em `output/pdf/`. Eles mantêm exatamente os cinco intervalos de 80 segundos por cor e as operações do roteiro, mas explicam nas falas os fundamentos de Python, invariantes, custos e limitações pertinentes. Cada intervalo traz uma estimativa de leitura a 80 palavras por minuto e o restante previsto para tela e pausas. O mapa de código acrescenta material de estudo e arguição; não é uma segunda fala dentro dos 400 segundos. O tempo efetivo continua dependente do ensaio humano.
+
 ## Percurso funcional verificado
 
 O [roteiro por cores](etapa12_apresentacao_400s.md) é o caminho recomendado para os 20 minutos preparados. Ele usa dois documentos fictícios de `exemplos/preparar.py`. Executei a sequência funcional no console em pasta temporária: macro de duas operações, desfazer, duas ocorrências localizadas e substituídas, versão lida, Jaccard **10/21 = 0,4762**, BFS e autocompletar. Nenhuma operação falhou. O tempo de digitação e fala ainda não foi medido com pessoas; os blocos são metas de ensaio, não resultados observados.
