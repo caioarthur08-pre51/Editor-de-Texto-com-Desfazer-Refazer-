@@ -52,19 +52,18 @@ Todas as 11, contra o código, os CSVs e o enunciado:
 
 | # | Arquivo / ponto | Requisito afetado | Evidência | Responsável |
 |---|---|---|---|---|
-| 1 | Declaração de IA da Etapa 6: relatório, seção 10, e `CONTRIBUICOES.md` | §3 "uso de IA declarado"; §8 relatório | O texto ainda diz "precisa de confirmação de Larissa" | **Larissa** informa; Guilherme ou Letícia atualizam gerador e `.docx` e geram o PDF |
-| 2 | Contribuição técnica própria de Caio | §3 "histórico de commits de todos"; §8 observação sobre integrante sem contribuição comprovada | Único commit não-merge de Caio é o *Initial commit* (`80601dd`) | **Caio** |
-| 3 | Branch de entrega | §7 "repositório com o código" | `main` contém só `80601dd`; o projeto está em `codex/implementacao-inicial`; PR #8 e o PR desta etapa estão abertos | **Caio**: mesclar #8 e depois o PR da Etapa 11 **com merge commit** (não *squash*/*rebase*, senão os hashes citados no PDF deixam de existir) e definir a branch entregue |
-| 4 | Composição de 4 integrantes (o enunciado lista 5 para o Grupo 2) e aceitação de localizar/substituir como complementar | §2 composição; §5 Tema 2 | Já declarado no PDF como a confirmar. Grupos de 4 precisam de **uma** complementar, e o histórico de versões sozinho já cumpre | **Caio** confirma com o professor |
-| 5 | Data de submissão | §6 "datas definidas em sala e no AVA" | Não consta no repositório nem no enunciado | **Caio** |
-| 6 | Evidências da Etapa 10 no Notion | rastreabilidade | O Notion acessível nesta revisão não contém as páginas da Letícia; a revisão usou só o repositório | **Letícia** compartilha, se necessário |
+| 1 | Contribuição técnica própria de Caio | §3 "histórico de commits de todos"; §8 observação sobre integrante sem contribuição comprovada | Único commit não-merge de Caio é o *Initial commit* (`80601dd`) | **Caio** |
+| 2 | Branch de entrega | §7 "repositório com o código" | `main` contém só `80601dd`; o projeto está em `codex/implementacao-inicial`. PR #8 foi mesclado em `616346d`; o PR da Etapa 11 aguardava revisão nesta auditoria | **Caio**: integrar a Etapa 11 com *merge commit* e definir a branch entregue, preservando os hashes citados no PDF |
+| 3 | Composição de 4 integrantes (o enunciado lista 5 para o Grupo 2) e aceitação de localizar/substituir como complementar | §2 composição; §5 Tema 2 | Já declarado no PDF como a confirmar. Grupos de 4 precisam de **uma** complementar, e o histórico de versões sozinho já cumpre | **Caio** confirma com o professor |
 | — | Limitações conhecidas (não bloqueiam) | — | NFC com teste ignorado; Python 3.9 não verificado. Ambas declaradas no PDF, seção 9 | — |
+
+**Correções desta revisão independente:** o enunciado fixa a entrega final em **09/12/2026 às 23:59** e a defesa em **09/12/2026** (página 1); apenas as datas das entregas parciais dependem dos avisos em sala/AVA. As páginas das Etapas 10 e 11 estavam acessíveis no Notion nesta revisão. O coordenador confirmou que Larissa utilizou **Codex apenas para revisão ou orientação na Etapa 6**; o gerador, o DOCX, o PDF e `CONTRIBUICOES.md` foram atualizados sem atribuir ao assistente a execução das medições.
 
 ## Aceite
 
 - **Código, testes, benchmark e PDF dizem a mesma coisa:** ✅ após as correções 1–3.
 - **Os quatro produtos existem, abrem e são reproduzíveis:** ✅ código com README, 138 testes, CSVs e gráficos completos, e PDF de 11 páginas gerado pelo script do repositório.
-- **Declaração de IA e autoria individual honestas e comprováveis:** ⚠️ honestas e comprováveis no que está registrado, mas ainda incompletas (pendências 1 e 2).
-- **Versão final identificada:** ⚠️ depende da pendência 3.
+- **Declaração de IA e autoria individual honestas e comprováveis:** ⚠️ a declaração da Etapa 6 foi completada com a informação do coordenador; a contribuição técnica pessoal de Caio continua sem evidência (pendência 1).
+- **Versão final identificada:** ⚠️ depende da pendência 2.
 
-**Aceite técnico: concedido.** O código e o relatório estão corretos e consistentes. **O aceite de entrega fica condicionado às pendências 1, 2 e 3.** Depois que elas forem resolvidas, só precisa ser repetido o que for afetado: gerar o PDF de novo (seção 10) e rodar a suíte na branch de entrega. Com isso a Larissa fica liberada para preparar o prompt e o roteiro da defesa (Etapa 12).
+**Aceite técnico: concedido para o código e o relatório revisados.** **O aceite de entrega fica condicionado às pendências 1, 2 e 3.** Após registrar contribuição pessoal de Caio, atualizar a divisão efetiva no relatório e repetir somente as validações impactadas; rodar a suíte na branch de entrega. Somente depois desse aceite Caio, responsável pela Etapa 12, prepara o prompt e o roteiro da defesa com base na versão final.
