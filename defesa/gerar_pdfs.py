@@ -303,7 +303,8 @@ def sequencia_pratica(tema, sty):
     historia = [Paragraph("Comandos de demonstração na ordem real", sty["h1"])]
     if tema["cor"] == "AMARELO":
         historia.extend([
-            Paragraph("Antes do relógio, na raiz do repositório, execute uma única vez:", sty["small"]),
+            Paragraph("Antes do relógio, na raiz do repositório, execute uma única vez. "
+                      "Deixe um segundo PowerShell aberto na mesma pasta para ler o .txt salvo:", sty["small"]),
             Preformatted("\n".join(PREPARO), sty["code"]), Spacer(1, 6),
         ])
     else:

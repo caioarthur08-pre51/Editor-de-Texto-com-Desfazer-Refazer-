@@ -25,7 +25,8 @@ def gerar():
         "```",
         "",
         "Abra previamente `main.py`, os módulos indicados, os CSVs e o relatório nas "
-        "páginas 8–9. Os exemplos são fictícios; o documento 1 contém três linhas, "
+        "páginas 8–9. Deixe um **segundo PowerShell na raiz do repositório** para "
+        "ler o arquivo salvo sem fechar o editor. Os exemplos são fictícios; o documento 1 contém três linhas, "
         "23 palavras e duas ocorrências de `casa`. O documento 2 permite comparar "
         "vocabulários. Não reinicie o console entre as cores e não repita `preparar` "
         "durante o ensaio: isso recriaria o estado de demonstração.",

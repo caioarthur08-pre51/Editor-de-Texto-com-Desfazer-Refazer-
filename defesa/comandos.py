@@ -51,7 +51,7 @@ COMANDOS = {
              efeito="Lê o snapshot numerado sem restaurá-lo; o texto ativo permanece igual.",
              codigo="`dominio/console.py` 176-187; `dominio/persistencia.py` 98-125, 139-158"),
         dict(janela="12:00-13:20", segundos=20,
-             entrada="`28`; `5`; PowerShell: `Get-Content .\\dados_defesa_ensaio\\documento_1.txt`",
+             entrada="Console: `28`; `5`; segundo PowerShell: `Get-Content .\\dados_defesa_ensaio\\documento_1.txt`",
              efeito="Salva em disco, confirma o texto no console e no arquivo .txt; entrega o original ao azul.",
              codigo="`dominio/console.py` 188-190; `dominio/persistencia.py` 54-79"),
     ],

@@ -14,7 +14,7 @@
    python -c "from dominio.console import executar; executar('dados_defesa_ensaio')"
    ```
 
-3. Deixar abertas as abas na ordem indicada em cada bloco, os CSVs em zoom legível e o PDF técnico nas páginas 8–9. Testar o compartilhamento de tela, fonte e troca entre console e editor.
+3. Deixar abertas as abas na ordem indicada em cada bloco, os CSVs em zoom legível, o PDF técnico nas páginas 8–9 e um **segundo PowerShell na raiz** para ler o arquivo salvo sem fechar o editor. Testar o compartilhamento de tela, fonte e troca entre janelas.
 4. Guardar o estado original para a comparação: documento 1 tem **23 palavras**, `casa` ocorre **2 vezes**, documento 2 tem **14 palavras**, `|A ∩ B| = 10`, `|A ∪ B| = 21`, Jaccard **0,4762**. As edições de demonstração serão desfeitas antes de comparar.
 5. Cronometrar cada ensaio. Ler pausadamente, apontar só as linhas indicadas e deixar as saídas na tela pelo tempo previsto. Se o bloco sobrar ou ultrapassar, ajustar a quantidade de fala e de operações após observar o tempo real; não presumir que o texto sozinho dura 400 segundos.
 
@@ -74,7 +74,7 @@ O [guia de comandos por cor](etapa12_comandos_por_cor.md) detalha a entrada exat
 
 **10:40–12:00 — mostrar a versão salva.** (Abrir `dominio/persistencia.py`, linhas 98–125 e 139–158; no console opção `27`, versão `1`, responder `n` para não restaurar.) “Undo guarda o histórico da sessão. A versão salva persiste depois que o programa fecha. A versão número um já existe no exemplo; lemos seu conteúdo sem restaurar. O código grava um arquivo `.txt` com as linhas e um `.json` com número, data e contagens. Na leitura, exige ambos. Restaurar uma versão aplicaria um lote que ainda pode ser desfeito na sessão. Agora mantemos o texto original para a comparação entre documentos.”
 
-**12:00–13:20 — fechar o meio e passar ao fim.** (No console, `28` e `5`; em PowerShell, `Get-Content .\\dados_defesa_ensaio\\documento_1.txt`.) “Salvamos o catálogo e vemos o texto também no arquivo `.txt`: o resultado não existe só na memória. A fila preservou a ordem da macro; as pilhas reverteram o lote e as duas substituições; a versão numerada continuou disponível em disco. O documento voltou ao exemplo original. Entregamos esse mesmo estado ao bloco final para comparar palavras e medições.”
+**12:00–13:20 — fechar o meio e passar ao fim.** (No console, `28` e `5`; no segundo PowerShell, `Get-Content .\\dados_defesa_ensaio\\documento_1.txt`.) “Salvamos o catálogo e vemos o texto também no arquivo `.txt`: o resultado não existe só na memória. A fila preservou a ordem da macro; as pilhas reverteram o lote e as duas substituições; a versão numerada continuou disponível em disco. O documento voltou ao exemplo original. Entregamos esse mesmo estado ao bloco final para comparar palavras e medições.”
 
 ## Azul — da palavra à decisão técnica (13:20–20:00)
 

@@ -11,7 +11,7 @@ python -c "from exemplos.preparar import preparar; preparar('dados_defesa_ensaio
 python -c "from dominio.console import executar; executar('dados_defesa_ensaio')"
 ```
 
-Abra previamente `main.py`, os módulos indicados, os CSVs e o relatório nas páginas 8–9. Os exemplos são fictícios; o documento 1 contém três linhas, 23 palavras e duas ocorrências de `casa`. O documento 2 permite comparar vocabulários. Não reinicie o console entre as cores e não repita `preparar` durante o ensaio: isso recriaria o estado de demonstração.
+Abra previamente `main.py`, os módulos indicados, os CSVs e o relatório nas páginas 8–9. Deixe um **segundo PowerShell na raiz do repositório** para ler o arquivo salvo sem fechar o editor. Os exemplos são fictícios; o documento 1 contém três linhas, 23 palavras e duas ocorrências de `casa`. O documento 2 permite comparar vocabulários. Não reinicie o console entre as cores e não repita `preparar` durante o ensaio: isso recriaria o estado de demonstração.
 
 Cada seta `->` abaixo significa **responder ao próximo prompt do menu**. Só `python ...` e `Get-Content ...` são comandos do PowerShell. As janelas são de 80 segundos; a reserva de ações é um alvo, não um tempo observado. Leia apenas a fala do caderno correspondente, execute os comandos no mesmo intervalo e aponte o trecho de código indicado. O tempo que sobra cobre a explicação pausada e a passagem de tela.
 
@@ -39,7 +39,7 @@ Recebe o documento 1 aberto; demonstra lotes e persistência; devolve o texto or
 | 8:00-9:20 | `14`; `5`; `15`; `5`; `14`; `5` | Um undo remove todo o lote; redo reaplica; o segundo undo restaura o original. | `dominio/editor.py` 222-269; `tads/pilha.py` 35-46 | 20 s |
 | 9:20-10:40 | `18` -> `casa`; `19` -> `casa` -> `lar`; `5`; `14`; `5` | Localiza duas ocorrências, troca as duas e as restaura em um undo. | `dominio/console.py` 109-123; `dominio/editor.py` 192-220; `dominio/texto.py` 20-50 | 30 s |
 | 10:40-12:00 | `27` -> versão `1` -> `n` | Lê o snapshot numerado sem restaurá-lo; o texto ativo permanece igual. | `dominio/console.py` 176-187; `dominio/persistencia.py` 98-125, 139-158 | 14 s |
-| 12:00-13:20 | `28`; `5`; PowerShell: `Get-Content .\dados_defesa_ensaio\documento_1.txt` | Salva em disco, confirma o texto no console e no arquivo .txt; entrega o original ao azul. | `dominio/console.py` 188-190; `dominio/persistencia.py` 54-79 | 20 s |
+| 12:00-13:20 | Console: `28`; `5`; segundo PowerShell: `Get-Content .\dados_defesa_ensaio\documento_1.txt` | Salva em disco, confirma o texto no console e no arquivo .txt; entrega o original ao azul. | `dominio/console.py` 188-190; `dominio/persistencia.py` 54-79 | 20 s |
 
 **Passagem:** Recebe o documento 1 aberto; demonstra lotes e persistência; devolve o texto original salvo.
 
