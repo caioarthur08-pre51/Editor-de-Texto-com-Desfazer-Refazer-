@@ -56,16 +56,18 @@ As medições são de tempo de parede (`perf_counter_ns`) neste computador e pod
 
 ## Relatório técnico
 
-Depois que o benchmark **completo** terminar, gere o PDF de 8 a 12 páginas:
+O PDF oficial está em [`Relatório do projeto/Relatorio_Tecnico Editor-de-Texto-com-Desfazer-Refazer.pdf`](<Relatório do projeto/Relatorio_Tecnico Editor-de-Texto-com-Desfazer-Refazer.pdf>). O arquivo anterior em `relatorio/` foi substituído pelo PDF fornecido para a entrega.
+
+Para gerar uma cópia de conferência a partir do benchmark **completo**, sem sobrescrever o PDF oficial:
 
 ```powershell
 python -m pip install -r requirements-relatorio.txt
-python -m relatorio.gerar_relatorio
+python -m relatorio.gerar_relatorio --saida "$env:TEMP\relatorio_tecnico_gerado.pdf"
 ```
 
-O gerador exige as 45 medições de ordenação, as comparações de busca/prefixo, a medição da BST e os dois gráficos. Ele falha se algum resultado estiver faltando, evitando relatório com números presumidos. O arquivo final será `relatorio/relatorio_tecnico.pdf`. Antes de entregar, atualizar a seção de tarefas com as contribuições reais comprovadas pelo histórico Git.
+O gerador exige as 45 medições de ordenação, as comparações de busca/prefixo, a medição da BST e os dois gráficos. Ele falha se algum resultado estiver faltando, evitando relatório com números presumidos.
 
-O gerador reproduz a diagramação da Etapa 10 com a fonte **Carlito** (métrica do Calibri; no Linux, pacote `fonts-crosextra-carlito`). Sem Carlito ele usa Calibri, Arial ou Vera, e as quebras de linha mudam; confira se o PDF continua com 8 a 12 páginas. Para conferir sem sobrescrever o PDF entregue, use `python -m relatorio.gerar_relatorio --saida caminho/teste.pdf`. `relatorio/relatorio_tecnico.docx` é a versão editável em Word com o **mesmo texto**: toda mudança de conteúdo deve ser feita no gerador e no `.docx`, e o texto dos dois deve ser comparado antes de gerar o PDF final.
+O gerador usa a fonte **Carlito** (métrica do Calibri; no Linux, pacote `fonts-crosextra-carlito`). Sem Carlito ele usa Calibri, Arial ou Vera, e as quebras de linha podem mudar; confira se a cópia gerada continua com 8 a 12 páginas. `relatorio/relatorio_tecnico.docx` e `relatorio/gerar_relatorio.py` permanecem como fontes editáveis das etapas anteriores. O PDF oficial fornecido tem diferenças de capa e identificação da Etapa 12; uma futura regeneração para entrega exige sincronizar essas fontes e conferir o resultado antes de substituir o PDF oficial.
 
 ## Organização
 
