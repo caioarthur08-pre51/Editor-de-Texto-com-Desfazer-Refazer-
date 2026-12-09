@@ -2,7 +2,8 @@
 
 Execute na raiz do repositório: python -m defesa.gerar_pdfs
 As falas vêm de docs/etapa12_apresentacao_400s.md; os recortes numerados
-vêm dos arquivos desta revisão. Não atribui nomes nem declara ensaio realizado.
+vêm dos arquivos desta revisão. Os cadernos identificam apenas as cores e
+não declaram ensaio realizado.
 """
 
 from __future__ import annotations
@@ -23,6 +24,8 @@ from reportlab.platypus import (
     HRFlowable, KeepTogether, PageBreak, Paragraph, Preformatted,
     SimpleDocTemplate, Spacer, Table, TableStyle,
 )
+
+from defesa.comandos import COMANDOS, PREPARO
 
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -293,6 +296,44 @@ def tabela_codigo(arquivo, faixas, sty, tema):
     return tabela
 
 
+def sequencia_pratica(tema, sty):
+    """Uma página de comandos em ordem, comum aos dois cadernos da cor."""
+    cor = colors.HexColor(tema["codigo"])
+    passos = COMANDOS[tema["cor"]]
+    historia = [Paragraph("Comandos de demonstração na ordem real", sty["h1"])]
+    if tema["cor"] == "AMARELO":
+        historia.extend([
+            Paragraph("Antes do relógio, na raiz do repositório, execute uma única vez. "
+                      "Deixe um segundo PowerShell aberto na mesma pasta para ler o .txt salvo:", sty["small"]),
+            Preformatted("\n".join(PREPARO), sty["code"]), Spacer(1, 6),
+        ])
+    else:
+        historia.append(Paragraph(
+            "Continue no console aberto pela cor anterior, com o documento 1 selecionado; "
+            "não execute novamente os comandos de preparação.", sty["small"]))
+    historia.extend([
+                Paragraph("Cada janela dura 80 segundos. O limite indicado reserva tempo para digitar, "
+                          "apontar a saída e mudar de tela; o restante pertence à fala. "
+                          "As entradas após a seta são respostas aos prompts do programa, não comandos do PowerShell. "
+                          "Os tempos são metas para ensaio, não medições humanas.", sty["small"]),
+                Spacer(1, 7), HRFlowable(width="100%", thickness=1, color=cor)])
+    for passo in passos:
+        historia.append(KeepTogether([
+            Paragraph(f"{passo['janela']}  |  até {passo['segundos']} s para comandos e tela", sty["h2"]),
+            Paragraph("<b>Digite:</b> " + marcado(passo["entrada"]), sty["small"]),
+            Paragraph("<b>Observe:</b> " + marcado(passo["efeito"]), sty["small"]),
+            Paragraph("<b>Onde atua:</b> " + marcado(passo["codigo"]), sty["small"]),
+        ]))
+    if tema["cor"] == "AMARELO":
+        saida = "Passagem: documento 1 selecionado, três linhas originais e fila de macro vazia."
+    elif tema["cor"] == "LARANJA":
+        saida = "Passagem: documento 1 restaurado e salvo; mantenha o mesmo console para o azul."
+    else:
+        saida = "Encerramento: o texto não mudou durante a análise. Só após a exposição use 0 para salvar e sair."
+    historia.extend([Spacer(1, 8), Paragraph(saida, sty["small"])])
+    return historia
+
+
 def pagina(canvas, documento, tema):
     canvas.saveState()
     cor = colors.HexColor(tema["codigo"])
@@ -332,7 +373,7 @@ def gerar(tema):
                             author="Equipe do editor de texto; material preparado com Codex")
     historia = [Spacer(1, 102),
                 Paragraph("UM BLOCO, UMA FUNÇÃO NA HISTÓRIA", sty["badge"]),
-                Paragraph("O que esta pessoa precisa entregar", sty["h1"]),
+                Paragraph("O que esta cor precisa apresentar", sty["h1"]),
                 Paragraph(html.escape(tema["entrega"]), sty["body"]),
                 Paragraph("Arquivos a abrir, nesta ordem", sty["h2"]),
                 tabela_arquivos(tema, sty),
@@ -345,7 +386,8 @@ def gerar(tema):
         Spacer(1, 8), HRFlowable(width="100%", thickness=1, color=cor),
         Spacer(1, 8),
         Paragraph("Preparação: gerar os dois documentos fictícios e deixar o console aberto antes do relógio. "
-                  "Os nomes serão atribuídos depois. O professor autorizou, segundo o coordenador, "
+                  "A sequência de comandos por cor está antes do mapa de código neste caderno. "
+                  "O professor autorizou, segundo o coordenador, "
                   "20 minutos de exposição por três pessoas; as perguntas vêm depois. "
                   "O tempo de leitura e de troca de telas ainda precisa ser ensaiado.", sty["small"]),
         PageBreak(),
@@ -371,7 +413,8 @@ def gerar(tema):
             Paragraph("FALA  " + marcado(fala), sty["body"]), Spacer(1, 6),
         ]))
 
-    historia += [Spacer(1, 12), HRFlowable(width="100%", thickness=1, color=cor),
+    historia += [PageBreak(), *sequencia_pratica(tema, sty), PageBreak(),
+                 Spacer(1, 12), HRFlowable(width="100%", thickness=1, color=cor),
                  Spacer(1, 7), KeepTogether([
                      Paragraph("Mapa de código para mostrar", sty["h1"]),
                      Paragraph("Percorra os cartões na ordem abaixo. Os números à esquerda são linhas "

@@ -84,8 +84,10 @@ O gerador usa a fonte **Carlito** (métrica do Calibri; no Linux, pacote `fonts-
 - `docs/etapa12_preparacao.md`: evidências e ensaio candidato da defesa; o prompt e o roteiro finais dependem da versão efetivamente entregue e do simulado real.
 - `docs/etapa12_roteiro_20min.md`: distribuição 5 + 7 + 8 descrita no PDF, preservada para consulta.
 - `docs/etapa12_apresentacao_400s.md`: exposição confirmada pelo coordenador com o professor, em três blocos de **400 segundos preparados**, identificados por amarelo, laranja e azul, seguidos de perguntas sem duração definida.
+- `docs/etapa12_comandos_por_cor.md`: sequência reproduzível de comandos do menu e PowerShell, resultados, arquivos aplicados e tempo reservado em cada janela; usar uma sessão contínua na ordem amarelo, laranja e azul. Regenerar com `python -m defesa.gerar_guia_comandos`.
 - `output/pdf/defesa_amarela.pdf`, `defesa_laranja.pdf` e `defesa_azul.pdf`: cadernos temáticos com falas, ordem de arquivos, recortes numerados do código e motivo, propósito e resultado de cada trecho. Regenerar com `python -m defesa.gerar_pdfs` após alterar o código ou o roteiro.
 - `output/pdf/Defesa oral com embasamento aprofundado - Amarelo.pdf`, `- Laranja.pdf` e `- Azul.pdf`: cadernos de estudo com o mesmo relógio e os mesmos arquivos, falas técnicas curtas e fundamentos teóricos ligados ao código real. O mapa ampliado é apoio de estudo, não tempo adicional de exposição. Regenerar com `python -m defesa.gerar_aprofundados`.
+- `docs/etapa12_atribuicao_cores.md`: rubrica e evidências da atribuição dos três blocos: Caio Rocha (amarelo), Letícia Costa (laranja) e Guilherme Almeida (azul).
 - `GUIA_REPERTORIO.md`: tópicos e perguntas para cada integrante estudar o código real; não é o roteiro da defesa.
 - `relatorio/`: relatório técnico baseado nas medições efetivas.
 
